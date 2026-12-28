@@ -1,5 +1,5 @@
 # SQLiteral
-A high level SQLite API for Nim
+A high level SQLite API for Nim in one file
 
 Supports multi-threading, prepared statements, proper typing, 
 zero-copy data paths, debugging, optimizing, backups, and more...
@@ -8,27 +8,46 @@ zero-copy data paths, debugging, optimizing, backups, and more...
 
 ```nim
 import sqliteral
-const Schema = "CREATE TABLE IF NOT EXISTS Example(string TEXT NOT NULL)"
+const Schema = """CREATE TABLE IF NOT EXISTS Example(
+  id INTEGER PRIMARY KEY,
+  string TEXT NOT NULL)"""
 type SqlStatements = enum
-  Upsert = """INSERT INTO Example(rowid, string) VALUES(1, ?)
-   ON CONFLICT(rowid) DO UPDATE SET string = ?"""
-  SelectAll = "SELECT string FROM Example"  
+  Upsert = """INSERT INTO Example(id, string) VALUES(1, ?)
+   ON CONFLICT(id) DO UPDATE SET string = ?"""
+  SelectAll = "SELECT string FROM Example"
 var db: SQLiteral
 
 proc operate(i: string) =
   let view: DbValue = i.toDb(3, 7) # zero-copy view into string
   db.transaction: db.exec(Upsert, view, view)
-  for row in db.rows(SelectAll): echo row.getCString(0)
+  for row in db.rows(SelectAll): echo row.getString()
 
-db.openDatabase("example.db", Schema, exclusive = false)
+db.openDatabase("example.db", Schema)
 var input = "012INPUT89"
 operate(input)
-db.close()
+db.closeDatabase()
 ```
 
 ## Documentation
 
 http://olliNiinivaara.github.io/SQLiteral/
+
+## 7.0.0 Release notes (2026-12-28)
+
+### Breaking changes
+ * `setExclusivemode` and `setReadonly` procs are gone. They are replaced by `applyConfig` proc that allows changing a full range of database options
+ * Improved error raising
+
+### Major changes:
+* new `DbConfig` object for setting database options. Supports loading from and saving to file
+* Default config is now: WAL + exclusive ON + foreign_keys ON + synchronous NORMAL
+* New `openDatabase` proc that takes a `DbConfig` as parameter
+* Improved logging
+
+### Other:
+* Databases can be opened and closed idempotently, configuration changes can applied in between
+* `close` deprecated, use `closeDatabase`
+* new helper procs: isBusy, isLocked, isConstraint
 
 ## 6.0.0 Release notes (2026-07-31)
 

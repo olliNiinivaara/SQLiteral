@@ -16,10 +16,10 @@
 <link rel="icon" type="image/png" sizes="32x32" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAAABmJLR0QA/wD/AP+gvaeTAAAACXBIWXMAAA3XAAAN1wFCKJt4AAAAB3RJTUUH4QQQEwksSS9ZWwAAAk1JREFUWMPtll2ITVEUx39nn/O7Y5qR8f05wtCUUr6ZIS++8pEnkZInPImneaCQ5METNdOkeFBKUhMPRIkHKfEuUZSUlGlKPN2TrgfncpvmnntnmlEyq1Z7t89/rf9a6+y99oZxGZf/XeIq61EdtgKXgdXA0xrYAvBjOIF1AI9zvjcC74BSpndrJPkBWDScTF8Aa4E3wDlgHbASaANmVqlcCnwHvgDvgVfAJ+AikAAvgfVZwLnSVZHZaOuKoQi3ZOMi4NkYkpe1p4J7A8BpYAD49hfIy/oqG0+hLomiKP2L5L+1ubn5115S+3OAn4EnwBlgMzCjyt6ZAnQCJ4A7wOs88iRJHvw50HoujuPBoCKwHWiosy8MdfZnAdcHk8dxXFJ3VQbQlCTJvRBCGdRbD4M6uc5glpY3eAihpN5S5w12diSEcCCEcKUO4ljdr15T76ur1FDDLIQQ3qv71EdDOe3Kxj3leRXyk+pxdWnFWod6Wt2bY3de3aSuUHcPBVimHs7mK9WrmeOF6lR1o9qnzskh2ar2qm1qizpfXaPeVGdlmGN5pb09qMxz1Xb1kLqgzn1RyH7JUXW52lr5e/Kqi9qpto7V1atuUzfnARrV7jEib1T76gG2qxdGmXyiekkt1GswPTtek0aBfJp6YySGBfWg2tPQ0FAYgf1stUfdmdcjarbYJEniKIq6gY/Aw+zWHAC+p2labGpqiorFYgGYCEzN7oQdQClN07O1/EfDyGgC0ALMBdYAi4FyK+4H3gLPsxfR1zRNi+NP7nH5J+QntnXe5B5mpfQAAAAASUVORK5CYII=">
 
 <!-- CSS -->
-<link rel="stylesheet" type="text/css" href="nimdoc.out.css?v=2.2.10">
+<link rel="stylesheet" type="text/css" href="nimdoc.out.css?v=2.4.4">
 
 <!-- JS -->
-<script type="text/javascript" src="dochack.js?v=2.2.10"></script>
+<script type="text/javascript" src="dochack.js?v=2.4.4"></script>
 </head>
 <body>
   <div class="document" id="documentId">
@@ -31,28 +31,34 @@
       <div class="row">
   <div class="three columns">
     <div class="theme-select-wrapper">
-      <label for="theme-select">Theme:&nbsp;</label>
-      <select id="theme-select" onchange="setTheme(this.value)">
-        <option value="auto">🌗 Match OS</option>
-        <option value="dark">🌑 Dark</option>
-        <option value="light">🌕 Light</option>
-      </select>
-    </div>
+  <label for="theme-select">Theme:&nbsp;</label>
+  <select id="theme-select" onchange="setTheme(this.value)">
+    <option value="auto">🌗 Match OS</option>
+    <option value="dark">🌑 Dark</option>
+    <option value="light">🌕 Light</option>
+  </select>
+</div>
+
     <div id="global-links">
-      <ul class="simple">
-        <li><a id="indexLink" href="theindex.html">Index</a></li>
-      </ul>
-    </div>
-    <div id="searchInputDiv">
-      Search: <input type="search" id="searchInput" oninput="search()"/>
-    </div>
-    <div>
-      Group by:
-      <select onchange="groupBy(this.value)">
-        <option value="section">Section</option>
-        <option value="type">Type</option>
-      </select>
-    </div>
+  
+  <ul class="simple">
+  <li><a id="indexLink" href="theindex.html">Index</a></li>
+</ul>
+
+</div>
+
+      <div id="searchInputDiv">
+  Search: <input type="search" id="searchInput" oninput="search()"/>
+</div>
+
+    <div class="search-groupby">
+  Group by:
+  <select onchange="groupBy(this.value)">
+    <option value="section">Section</option>
+    <option value="type">Type</option>
+  </select>
+</div>
+
     <ul class="simple simple-toc" id="toc-list">
   <li><a class="reference" id="example_toc" href="#example">Example</a></li>
 <li><a class="reference" id="compiling-with-sqlite3dotc_toc" href="#compiling-with-sqlite3dotc">Compiling with sqlite3.c</a></li>
@@ -61,7 +67,17 @@
   <details open>
     <summary><a class="reference reference-toplevel" href="#7" id="57">Types</a></summary>
     <ul class="simple simple-toc-section">
-      <li><a class="reference" href="#DbValue" title="DbValue = object
+      <li><a class="reference" href="#DbConfig" title="DbConfig = object
+  wal*: bool = true          ## whether db is in wal mode, see https://www.sqlite.org/wal.html
+  exclusive*: bool = true    ## whether other db connections are allowed
+  foreignKeys*: bool = true  ## https://www.sqlite.org/foreignkeys.html
+  synchronous*: SynchronousMode = syncNormal
+  maxKbSize* = 0             ## Maximum file size, 0 = unlimited
+  walAutocheckpoint* = 1000  ## https://www.sqlite.org/c3ref/wal_autocheckpoint.html
+  readonly*: bool = false    ## if true, will open database in read-only mode
+  busyTimeoutMs* = -1        ## https://www.sqlite.org/rescode.html#busy
+  loadedConfigPaths*: seq[string]">DbConfig</a></li>
+<li><a class="reference" href="#DbValue" title="DbValue = object
   case kind*: DbValueKind
   of sqliteInteger:
     intVal*: int64
@@ -72,12 +88,15 @@
   of sqliteBlob:
     blobVal*: seq[byte]">DbValue</a></li>
 <li><a class="reference" href="#SQLError" title="SQLError = ref object of CatchableError
-  rescode*: int">SQLError</a></li>
+  rescode*: int
+  dbname*: string
+  sql*: string">SQLError</a></li>
 <li><a class="reference" href="#SQLiteral" title="SQLiteral = object
   sqlite*: PSqlite3
   dbname*: string
-  inreadonlymode* {.deprecated.}: bool
   backupsinprogress*: int">SQLiteral</a></li>
+<li><a class="reference" href="#SynchronousMode" title="SynchronousMode = enum
+  syncOff, syncNormal, syncFull, syncExtra">SynchronousMode</a></li>
 
     </ul>
   </details>
@@ -88,7 +107,10 @@
     <ul class="simple simple-toc-section">
       <li><a class="reference" href="#MaxDatabases" title="MaxDatabases {.intdefine.} = 2">MaxDatabases</a></li>
 <li><a class="reference" href="#MaxStatements" title="MaxStatements {.intdefine.} = 200">MaxStatements</a></li>
-<li><a class="reference" href="#SQLiteralVersion" title="SQLiteralVersion = &quot;6.0&quot;">SQLiteralVersion</a></li>
+<li><a class="reference" href="#NullCode" title="NullCode = -2147483647'i32">NullCode</a></li>
+<li><a class="reference" href="#SqliteralErrorCode" title="SqliteralErrorCode = 10000">SqliteralErrorCode</a></li>
+<li><a class="reference" href="#SQLiteralVersion" title="SQLiteralVersion = &quot;7.0.0&quot;">SQLiteralVersion</a></li>
+<li><a class="reference" href="#SQLLoggingWarningCode" title="SQLLoggingWarningCode = -2">SQLLoggingWarningCode</a></li>
 
     </ul>
   </details>
@@ -105,6 +127,14 @@
   <li><a class="reference" href="#about%2CSQLiteral" title="about(db: SQLiteral; tolog = false)">about(db: SQLiteral; tolog = false)</a></li>
 
 </ul>
+<ul class="simple nested-toc-section">addDbConfig
+  <li><a class="reference" href="#addDbConfig%2CDbConfig%2Cstring" title="addDbConfig(cfg: var DbConfig; path: string)">addDbConfig(cfg: var DbConfig; path: string)</a></li>
+
+</ul>
+<ul class="simple nested-toc-section">applyConfig
+  <li><a class="reference" href="#applyConfig%2CSQLiteral%2CDbConfig" title="applyConfig(db: var SQLiteral; cfg: DbConfig)">applyConfig(db: var SQLiteral; cfg: DbConfig)</a></li>
+
+</ul>
 <ul class="simple nested-toc-section">bindParams
   <li><a class="reference" href="#bindParams%2CPStmt%2Cvarargs%5BDbValue%5D" title="bindParams(sql: PStmt; params: varargs[DbValue]): int">bindParams(sql: PStmt; params: varargs[DbValue]): int</a></li>
 
@@ -119,8 +149,16 @@
   <li><a class="reference" href="#close%2CSQLiteral" title="close(db: var SQLiteral)">close(db: var SQLiteral)</a></li>
 
 </ul>
+<ul class="simple nested-toc-section">closeDatabase
+  <li><a class="reference" href="#closeDatabase%2CSQLiteral" title="closeDatabase(db: var SQLiteral)">closeDatabase(db: var SQLiteral)</a></li>
+
+</ul>
 <ul class="simple nested-toc-section">columnExists
   <li><a class="reference" href="#columnExists%2CSQLiteral%2Cstring%2Cstring" title="columnExists(db: SQLiteral; table: string; column: string): bool">columnExists(db: SQLiteral; table: string; column: string): bool</a></li>
+
+</ul>
+<ul class="simple nested-toc-section">config
+  <li><a class="reference" href="#config%2CSQLiteral" title="config(db: SQLiteral): DbConfig">config(db: SQLiteral): DbConfig</a></li>
 
 </ul>
 <ul class="simple nested-toc-section">doLog
@@ -201,14 +239,41 @@
   <li><a class="reference" href="#interrupt%2CSQLiteral" title="interrupt(db: var SQLiteral)">interrupt(db: var SQLiteral)</a></li>
 
 </ul>
+<ul class="simple nested-toc-section">isBusy
+  <li><a class="reference" href="#isBusy%2CSQLError" title="isBusy(e: SQLError): bool">isBusy(e: SQLError): bool</a></li>
+
+</ul>
+<ul class="simple nested-toc-section">isConstraint
+  <li><a class="reference" href="#isConstraint%2CSQLError" title="isConstraint(e: SQLError): bool">isConstraint(e: SQLError): bool</a></li>
+
+</ul>
 <ul class="simple nested-toc-section">isIntransaction
   <li><a class="reference" href="#isIntransaction%2CSQLiteral" title="isIntransaction(db: SQLiteral): bool">isIntransaction(db: SQLiteral): bool</a></li>
 
 </ul>
+<ul class="simple nested-toc-section">isLocked
+  <li><a class="reference" href="#isLocked%2CSQLError" title="isLocked(e: SQLError): bool">isLocked(e: SQLError): bool</a></li>
+
+</ul>
+<ul class="simple nested-toc-section">loadDbConfig
+  <li><a class="reference" href="#loadDbConfig%2Cstring" title="loadDbConfig(path: string): DbConfig">loadDbConfig(path: string): DbConfig</a></li>
+<li><a class="reference" href="#loadDbConfig%2CopenArray%5Bstring%5D" title="loadDbConfig(paths: openArray[string]): DbConfig">loadDbConfig(paths: openArray[string]): DbConfig</a></li>
+
+</ul>
 <ul class="simple nested-toc-section">openDatabase
-  <li><a class="reference" href="#openDatabase%2CSQLiteral%2Cstring%2Cstring%2Cint" title="openDatabase(db: var SQLiteral; dbname: string; schema: string; maxKbSize = 0;
+  <li><a class="reference" href="#openDatabase%2CSQLiteral%2Cstring%2Cstring%2CDbConfig%2CopenArray%5Bstring%5D" title="openDatabase(db: var SQLiteral; dbname: string; schema: string;
+             cfg: DbConfig = defaultDbConfig; ignorableschemaerrors: openArray[
+    string] = @[&quot;duplicate column name&quot;, &quot;no such column&quot;])">openDatabase(db: var SQLiteral; dbname: string; schema: string;
+             cfg: DbConfig = defaultDbConfig; ignorableschemaerrors: openArray[
+    string] = @[&quot;duplicate column name&quot;, &quot;no such column&quot;])</a></li>
+<li><a class="reference" href="#openDatabase%2CSQLiteral%2Cstring%2Cstring%2Cint" title="openDatabase(db: var SQLiteral; dbname: string; schema: string; maxKbSize = 0;
              wal = true; exclusive = true)">openDatabase(db: var SQLiteral; dbname: string; schema: string; maxKbSize = 0;
              wal = true; exclusive = true)</a></li>
+<li><a class="reference" href="#openDatabase%2CSQLiteral%2Cstring%2CopenArray%5Bstring%5D%2CDbConfig%2CopenArray%5Bstring%5D" title="openDatabase(db: var SQLiteral; dbname: string; schemas: openArray[string];
+             cfg: DbConfig = defaultDbConfig; ignorableschemaerrors: openArray[
+    string] = @[&quot;duplicate column name&quot;, &quot;no such column&quot;])">openDatabase(db: var SQLiteral; dbname: string; schemas: openArray[string];
+             cfg: DbConfig = defaultDbConfig; ignorableschemaerrors: openArray[
+    string] = @[&quot;duplicate column name&quot;, &quot;no such column&quot;])</a></li>
 <li><a class="reference" href="#openDatabase%2CSQLiteral%2Cstring%2CopenArray%5Bstring%5D%2Cint%2CopenArray%5Bstring%5D" title="openDatabase(db: var SQLiteral; dbname: string; schemas: openArray[string];
              maxKbSize = 0; wal = true; exclusive = true; ignorableschemaerrors: openArray[
     string] = @[&quot;duplicate column name&quot;, &quot;no such column&quot;])">openDatabase(db: var SQLiteral; dbname: string; schemas: openArray[string];
@@ -229,24 +294,22 @@
 <li><a class="reference" href="#rowExists%2CSQLiteral%2C%2Cvarargs%5BDbValue%2CtoDb%5D" title="rowExists(db: SQLiteral; statement: enum; params: varargs[DbValue, toDb]): bool">rowExists(db: SQLiteral; statement: enum; params: varargs[DbValue, toDb]): bool</a></li>
 
 </ul>
-<ul class="simple nested-toc-section">setExclusivemode
-  <li><a class="reference" href="#setExclusivemode%2CSQLiteral%2Cbool" title="setExclusivemode(db: var SQLiteral; exclusive: bool)">setExclusivemode(db: var SQLiteral; exclusive: bool)</a></li>
+<ul class="simple nested-toc-section">saveDbConfig
+  <li><a class="reference" href="#saveDbConfig%2Cstring%2CDbConfig" title="saveDbConfig(path: string; cfg: DbConfig)">saveDbConfig(path: string; cfg: DbConfig)</a></li>
 
 </ul>
 <ul class="simple nested-toc-section">setLogger
   <li><a class="reference" href="#setLogger%2CSQLiteral%2Cproc%28SQLiteral%2Cstring%2Cint%29%2Cint" title="setLogger(db: var SQLiteral; logger: proc (sqliteral: SQLiteral;
-    statement: string; code: int) {.gcsafe, raises: [].}; paramtruncat = 50)">setLogger(db: var SQLiteral; logger: proc (sqliteral: SQLiteral;
-    statement: string; code: int) {.gcsafe, raises: [].}; paramtruncat = 50)</a></li>
+    statement: string; code: int) {.gcsafe, raises: [].}; paramtruncat = 50;
+          logStatements = true)">setLogger(db: var SQLiteral; logger: proc (sqliteral: SQLiteral;
+    statement: string; code: int) {.gcsafe, raises: [].}; paramtruncat = 50;
+          logStatements = true)</a></li>
 
 </ul>
 <ul class="simple nested-toc-section">setOnCommitCallback
   <li><a class="reference" href="#setOnCommitCallback%2CSQLiteral%2Cproc%28SQLiteral%29" title="setOnCommitCallback(db: var SQLiteral;
                     oncommit: proc (sqliteral: SQLiteral) {.gcsafe, raises: [].})">setOnCommitCallback(db: var SQLiteral;
                     oncommit: proc (sqliteral: SQLiteral) {.gcsafe, raises: [].})</a></li>
-
-</ul>
-<ul class="simple nested-toc-section">setReadonly
-  <li><a class="reference" href="#setReadonly%2CSQLiteral%2Cbool" title="setReadonly(db: var SQLiteral; readonly: bool)">setReadonly(db: var SQLiteral; readonly: bool)</a></li>
 
 </ul>
 <ul class="simple nested-toc-section">stepBackup
@@ -295,7 +358,7 @@
     <summary><a class="reference reference-toplevel" href="#18" id="68">Templates</a></summary>
     <ul class="simple simple-toc-section">
       <ul class="simple nested-toc-section">checkRc
-  <li><a class="reference" href="#checkRc.t%2CSQLiteral%2Cint" title="checkRc(db: SQLiteral; resultcode: int)">checkRc(db: SQLiteral; resultcode: int)</a></li>
+  <li><a class="reference" href="#checkRc.t%2CSQLiteral%2Cint%2Cstring" title="checkRc(db: SQLiteral; resultcode: int; sqlContext: string = &quot;&quot;)">checkRc(db: SQLiteral; resultcode: int; sqlContext: string = &quot;&quot;)</a></li>
 
 </ul>
 <ul class="simple nested-toc-section">transaction
@@ -354,7 +417,7 @@
 
 <span class="Keyword">proc</span> <span class="Identifier">select</span><span class="Punctuation">(</span><span class="Punctuation">)</span> <span class="Operator">=</span>
   <span class="Punctuation">{</span><span class="Operator">.</span><span class="Identifier">gcsafe</span><span class="Operator">.</span><span class="Punctuation">}</span><span class="Punctuation">:</span>
-    <span class="Keyword">for</span> <span class="Identifier">row</span> <span class="Keyword">in</span> <span class="Identifier">db</span><span class="Operator">.</span><span class="Identifier">rows</span><span class="Punctuation">(</span><span class="Identifier">Select</span><span class="Punctuation">)</span><span class="Punctuation">:</span> <span class="Identifier">stdout</span><span class="Operator">.</span><span class="Identifier">write</span><span class="Punctuation">(</span><span class="Identifier">row</span><span class="Operator">.</span><span class="Identifier">getCString</span><span class="Punctuation">(</span><span class="DecNumber">0</span><span class="Punctuation">)</span><span class="Punctuation">)</span>
+    <span class="Keyword">for</span> <span class="Identifier">row</span> <span class="Keyword">in</span> <span class="Identifier">db</span><span class="Operator">.</span><span class="Identifier">rows</span><span class="Punctuation">(</span><span class="Identifier">Select</span><span class="Punctuation">)</span><span class="Punctuation">:</span> <span class="Identifier">stdout</span><span class="Operator">.</span><span class="Identifier">write</span><span class="Punctuation">(</span><span class="Identifier">row</span><span class="Operator">.</span><span class="Identifier">getString</span><span class="Punctuation">(</span><span class="Punctuation">)</span><span class="Punctuation">)</span>
 
 <span class="Keyword">proc</span> <span class="Identifier">run</span><span class="Punctuation">(</span><span class="Punctuation">)</span> <span class="Operator">=</span>
   <span class="Identifier">echo</span> <span class="StringLit">&quot;inserting 10000 rows...&quot;</span>
@@ -374,15 +437,32 @@
 
 <span class="Identifier">db</span><span class="Operator">.</span><span class="Identifier">openDatabase</span><span class="Punctuation">(</span><span class="StringLit">&quot;ex.db&quot;</span><span class="Punctuation">,</span> <span class="Identifier">Schema</span><span class="Punctuation">)</span>
 <span class="Identifier">run</span><span class="Punctuation">(</span><span class="Punctuation">)</span>
-<span class="Identifier">db</span><span class="Operator">.</span><span class="Identifier">close</span><span class="Punctuation">(</span><span class="Punctuation">)</span></pre>
+<span class="Identifier">db</span><span class="Operator">.</span><span class="Identifier">closeDatabase</span><span class="Punctuation">(</span><span class="Punctuation">)</span></pre>
 <h1><a class="toc-backref" id="compiling-with-sqlite3dotc" href="#compiling-with-sqlite3dotc">Compiling with sqlite3.c</a></h1><p>First, sqlite3.c amalgamation must be on compiler search path.<br/>You can extract it from a zip available at <a class="reference external" href="https://www.sqlite.org/download.html">https://www.sqlite.org/download.html</a>.<br/>Then, <tt class="docutils literal"><span class="pre"><span class="Operator">-</span><span class="Identifier">d</span><span class="Punctuation">:</span><span class="Identifier">staticSqlite</span></span></tt>compiler option must be used.<br/></p><p>For your convenience, <tt class="docutils literal"><span class="pre"><span class="Operator">-</span><span class="Identifier">d</span><span class="Punctuation">:</span><span class="Identifier">staticSqlite</span></span></tt> triggers some useful SQLite compiler options, consult sqliteral source code or <tt class="docutils literal"><span class="pre"><span class="Identifier">about</span><span class="Punctuation">(</span><span class="Punctuation">)</span></span></tt> proc for details. These can be turned off with <tt class="docutils literal"><span class="pre"><span class="Operator">-</span><span class="Identifier">d</span><span class="Punctuation">:</span><span class="Identifier">disableSqliteoptions</span></span></tt> option.</p>
 
-<h1><a class="toc-backref" id="statements-in-enum-lists" href="#statements-in-enum-lists">Statements in enum lists</a></h1><p>SQLiteral prepares statements only once, and their ordinal value in their corresponding enum list is used internally for indexing. Therefore, if you use statements from more than one enum list, the enums in other lists must be explicitly given unique ordinal values. The example above demonstrates this, where value 2 is set for the Count statement (Insert and Select implicitly get the values 0 and 1).</p>
+<h1><a class="toc-backref" id="statements-in-enum-lists" href="#statements-in-enum-lists">Statements in enum lists</a></h1><p>SQLiteral prepares statements only once, and their ordinal value in their corresponding enum list is used internally for indexing. Therefore, if you use statements from more than one enum list, the enums in other lists must be explicitly given unique ordinal values. The example above demonstrates this, where value 2 is set for the Count statement (Insert and Select implicitly get the values 0 and 1). </p>
 </p>
     <div class="section" id="7">
   <h1><a class="toc-backref" href="#7">Types</a></h1>
   <dl class="item">
-    <div id="DbValue">
+    <div id="DbConfig">
+  <dt><pre><a href="#DbConfig"><span class="Identifier">DbConfig</span></a> <span class="Other">=</span> <span class="Keyword">object</span>
+  <span class="Identifier">wal</span><span class="Operator">*</span><span class="Other">:</span> <span class="Identifier">bool</span> <span class="Other">=</span> <span class="DecNumber">true</span>          <span class="Comment">## whether db is in wal mode, see https://www.sqlite.org/wal.html</span>
+  <span class="Identifier">exclusive</span><span class="Operator">*</span><span class="Other">:</span> <span class="Identifier">bool</span> <span class="Other">=</span> <span class="DecNumber">true</span>    <span class="Comment">## whether other db connections are allowed</span>
+  <span class="Identifier">foreignKeys</span><span class="Operator">*</span><span class="Other">:</span> <span class="Identifier">bool</span> <span class="Other">=</span> <span class="DecNumber">true</span>  <span class="Comment">## https://www.sqlite.org/foreignkeys.html</span>
+  <span class="Identifier">synchronous</span><span class="Operator">*</span><span class="Other">:</span> <a href="#SynchronousMode"><span class="Identifier">SynchronousMode</span></a> <span class="Other">=</span> <span class="DecNumber">syncNormal</span>
+  <span class="Identifier">maxKbSize</span><span class="Operator">*</span> <span class="Other">=</span> <span class="DecNumber">0</span>             <span class="Comment">## Maximum file size, 0 = unlimited</span>
+  <span class="Identifier">walAutocheckpoint</span><span class="Operator">*</span> <span class="Other">=</span> <span class="DecNumber">1000</span>  <span class="Comment">## https://www.sqlite.org/c3ref/wal_autocheckpoint.html</span>
+  <span class="Identifier">readonly</span><span class="Operator">*</span><span class="Other">:</span> <span class="Identifier">bool</span> <span class="Other">=</span> <span class="DecNumber">false</span>    <span class="Comment">## if true, will open database in read-only mode</span>
+  <span class="Identifier">busyTimeoutMs</span><span class="Operator">*</span> <span class="Other">=</span> <span class="DecNumber">-1</span>        <span class="Comment">## https://www.sqlite.org/rescode.html#busy</span>
+  <span class="Identifier">loadedConfigPaths</span><span class="Operator">*</span><span class="Other">:</span> <span class="Identifier">seq</span><span class="Other">[</span><span class="Identifier">string</span><span class="Other">]</span></pre></dt>
+  <dd>
+    
+    The new way to configure a database instance
+    
+  </dd>
+</div>
+<div id="DbValue">
   <dt><pre><a href="#DbValue"><span class="Identifier">DbValue</span></a> <span class="Other">=</span> <span class="Keyword">object</span>
   <span class="Keyword">case</span> <span class="Identifier">kind</span><span class="Operator">*</span><span class="Other">:</span> <span class="Identifier">DbValueKind</span>
   <span class="Keyword">of</span> <span class="Identifier">sqliteInteger</span><span class="Other">:</span>
@@ -401,7 +481,9 @@
 </div>
 <div id="SQLError">
   <dt><pre><a href="#SQLError"><span class="Identifier">SQLError</span></a> <span class="Other">=</span> <span class="Keyword">ref</span> <span class="Keyword">object</span> <span class="Keyword">of</span> <span class="Identifier">CatchableError</span>
-  <span class="Identifier">rescode</span><span class="Operator">*</span><span class="Other">:</span> <span class="Identifier">int</span></pre></dt>
+  <span class="Identifier">rescode</span><span class="Operator">*</span><span class="Other">:</span> <span class="Identifier">int</span>
+  <span class="Identifier">dbname</span><span class="Operator">*</span><span class="Other">:</span> <span class="Identifier">string</span>
+  <span class="Identifier">sql</span><span class="Operator">*</span><span class="Other">:</span> <span class="Identifier">string</span></pre></dt>
   <dd>
     
     <a class="reference external" href="https://www.sqlite.org/rescode.html">https://www.sqlite.org/rescode.html</a>
@@ -412,11 +494,19 @@
   <dt><pre><a href="#SQLiteral"><span class="Identifier">SQLiteral</span></a> <span class="Other">=</span> <span class="Keyword">object</span>
   <span class="Identifier">sqlite</span><span class="Operator">*</span><span class="Other">:</span> <span class="Identifier">PSqlite3</span>
   <span class="Identifier">dbname</span><span class="Operator">*</span><span class="Other">:</span> <span class="Identifier">string</span>
-  <span class="Identifier">inreadonlymode</span><span class="Operator">*</span> {.<span><span class="Other pragmadots">...</span></span><span class="pragmawrap"><span class="Identifier">deprecated</span></span>.}<span class="Other">:</span> <span class="Identifier">bool</span>
   <span class="Identifier">backupsinprogress</span><span class="Operator">*</span><span class="Other">:</span> <span class="Identifier">int</span></pre></dt>
   <dd>
     
     
+    
+  </dd>
+</div>
+<div id="SynchronousMode">
+  <dt><pre><a href="#SynchronousMode"><span class="Identifier">SynchronousMode</span></a> <span class="Other">=</span> <span class="Keyword">enum</span>
+  <span class="Identifier">syncOff</span><span class="Other">,</span> <span class="Identifier">syncNormal</span><span class="Other">,</span> <span class="Identifier">syncFull</span><span class="Other">,</span> <span class="Identifier">syncExtra</span></pre></dt>
+  <dd>
+    
+    <a class="reference external" href="https://www.sqlite.org/pragma.html#pragma_synchronous">https://www.sqlite.org/pragma.html#pragma_synchronous</a>
     
   </dd>
 </div>
@@ -442,8 +532,32 @@
     
   </dd>
 </div>
+<div id="NullCode">
+  <dt><pre><a href="#NullCode"><span class="Identifier">NullCode</span></a> <span class="Other">=</span> <span class="DecNumber">-2147483647'i32</span></pre></dt>
+  <dd>
+    
+    Indicates null value in database, low(int32) + 1
+    
+  </dd>
+</div>
+<div id="SqliteralErrorCode">
+  <dt><pre><a href="#SqliteralErrorCode"><span class="Identifier">SqliteralErrorCode</span></a> <span class="Other">=</span> <span class="DecNumber">10000</span></pre></dt>
+  <dd>
+    
+    
+    
+  </dd>
+</div>
 <div id="SQLiteralVersion">
-  <dt><pre><a href="#SQLiteralVersion"><span class="Identifier">SQLiteralVersion</span></a> <span class="Other">=</span> <span class="StringLit">&quot;6.0&quot;</span></pre></dt>
+  <dt><pre><a href="#SQLiteralVersion"><span class="Identifier">SQLiteralVersion</span></a> <span class="Other">=</span> <span class="StringLit">&quot;7.0.0&quot;</span></pre></dt>
+  <dd>
+    
+    
+    
+  </dd>
+</div>
+<div id="SQLLoggingWarningCode">
+  <dt><pre><a href="#SQLLoggingWarningCode"><span class="Identifier">SQLLoggingWarningCode</span></a> <span class="Other">=</span> <span class="DecNumber">-2</span></pre></dt>
   <dd>
     
     
@@ -469,11 +583,60 @@
 </div>
 <div id="about-procs-all">
   <div id="about,SQLiteral">
-  <dt><pre><span class="Keyword">proc</span> <a href="#about%2CSQLiteral"><span class="Identifier">about</span></a><span class="Other">(</span><span class="Identifier">db</span><span class="Other">:</span> <a href="#SQLiteral"><span class="Identifier">SQLiteral</span></a><span class="Other">;</span> <span class="Identifier">tolog</span> <span class="Other">=</span> <span class="Identifier">false</span><span class="Other">)</span> {.<span><span class="Other pragmadots">...</span></span><span class="pragmawrap"><span class="Identifier">raises</span><span class="Other">:</span> <span class="Other">[</span><span class="Identifier">SQLError</span><span class="Other">,</span> <span class="Identifier">OSError</span><span class="Other">]</span><span class="Other">,</span>
-    <span class="Identifier">tags</span><span class="Other">:</span> <span class="Other">[</span><span class="Identifier">RootEffect</span><span class="Other">,</span> <span class="Identifier">ReadIOEffect</span><span class="Other">]</span><span class="Other">,</span> <span class="Identifier">forbids</span><span class="Other">:</span> <span class="Other">[</span><span class="Other">]</span></span>.}</pre></dt>
+  <dt><pre><span class="Keyword">proc</span> <a href="#about%2CSQLiteral"><span class="Identifier">about</span></a><span class="Other">(</span><span class="Identifier">db</span><span class="Other">:</span> <a href="#SQLiteral"><span class="Identifier">SQLiteral</span></a><span class="Other">;</span> <span class="Identifier">tolog</span> <span class="Other">=</span> <span class="Identifier">false</span><span class="Other">)</span> {.
+    <span><span class="Other pragmadots">...</span></span><span class="pragmawrap"><span class="Identifier">raises</span><span class="Other">:</span> <span class="Other">[</span><span class="Identifier">SQLError</span><span class="Other">,</span> <span class="Identifier">KeyError</span><span class="Other">,</span> <span class="Identifier">OSError</span><span class="Other">]</span><span class="Other">,</span> <span class="Identifier">tags</span><span class="Other">:</span> <span class="Other">[</span><span class="Identifier">RootEffect</span><span class="Other">,</span> <span class="Identifier">ReadIOEffect</span><span class="Other">]</span><span class="Other">,</span>
+    <span class="Identifier">forbids</span><span class="Other">:</span> <span class="Other">[</span><span class="Other">]</span></span>.}</pre></dt>
   <dd>
     
     outputs some info about the database. if tolog = false (default), echoes to stdout. If tolog = true and loggerproc is set, sends to logger procedure.
+    
+  </dd>
+</div>
+
+</div>
+<div id="addDbConfig-procs-all">
+  <div id="addDbConfig,DbConfig,string">
+  <dt><pre><span class="Keyword">proc</span> <a href="#addDbConfig%2CDbConfig%2Cstring"><span class="Identifier">addDbConfig</span></a><span class="Other">(</span><span class="Identifier">cfg</span><span class="Other">:</span> <span class="Keyword">var</span> <a href="#DbConfig"><span class="Identifier">DbConfig</span></a><span class="Other">;</span> <span class="Identifier">path</span><span class="Other">:</span> <span class="Identifier">string</span><span class="Other">)</span> {.
+    <span><span class="Other pragmadots">...</span></span><span class="pragmawrap"><span class="Identifier">raises</span><span class="Other">:</span> <span class="Other">[</span><span class="Identifier">ValueError</span><span class="Other">,</span> <span class="Identifier">KeyError</span><span class="Other">,</span> <span class="Identifier">ValueError</span><span class="Other">,</span> <span class="Identifier">ValueError</span><span class="Other">]</span><span class="Other">,</span>
+    <span class="Identifier">tags</span><span class="Other">:</span> <span class="Other">[</span><span class="Identifier">ReadIOEffect</span><span class="Other">,</span> <span class="Identifier">WriteIOEffect</span><span class="Other">,</span> <span class="Identifier">RootEffect</span><span class="Other">]</span><span class="Other">,</span> <span class="Identifier">forbids</span><span class="Other">:</span> <span class="Other">[</span><span class="Other">]</span></span>.}</pre></dt>
+  <dd>
+    
+    Overrides config with new params from file
+    
+  </dd>
+</div>
+
+</div>
+<div id="applyConfig-procs-all">
+  <div id="applyConfig,SQLiteral,DbConfig">
+  <dt><pre><span class="Keyword">proc</span> <a href="#applyConfig%2CSQLiteral%2CDbConfig"><span class="Identifier">applyConfig</span></a><span class="Other">(</span><span class="Identifier">db</span><span class="Other">:</span> <span class="Keyword">var</span> <a href="#SQLiteral"><span class="Identifier">SQLiteral</span></a><span class="Other">;</span> <span class="Identifier">cfg</span><span class="Other">:</span> <a href="#DbConfig"><span class="Identifier">DbConfig</span></a><span class="Other">)</span> {.
+    <span><span class="Other pragmadots">...</span></span><span class="pragmawrap"><span class="Identifier">raises</span><span class="Other">:</span> <span class="Other">[</span><span class="Identifier">ValueError</span><span class="Other">,</span> <span class="Identifier">SQLError</span><span class="Other">,</span> <span class="Identifier">Exception</span><span class="Other">]</span><span class="Other">,</span> <span class="Identifier">tags</span><span class="Other">:</span> <span class="Other">[</span><span class="Identifier">RootEffect</span><span class="Other">]</span><span class="Other">,</span> <span class="Identifier">forbids</span><span class="Other">:</span> <span class="Other">[</span><span class="Other">]</span></span>.}</pre></dt>
+  <dd>
+    
+    Applies configuration changes to a database.<p>Raises SQLError if database was closed.<br/>The configuration is not changed when applying fails.<br/></p> Runnable example:
+<p><strong class="examples_text">Example:</strong></p>
+<pre class="listing"><span class="Keyword">import</span> <span class="Identifier">std</span><span class="Operator">/</span><span class="Identifier">os</span><span class="Punctuation">,</span> <span class="Identifier">std</span><span class="Operator">/</span><span class="Identifier">strutils</span>
+<span class="Keyword">let</span> <span class="Identifier">path</span> <span class="Operator">=</span> <span class="Identifier">getTempDir</span><span class="Punctuation">(</span><span class="Punctuation">)</span> <span class="Operator">/</span> <span class="StringLit">&quot;sqliteral_applycfg_example.db&quot;</span>
+<span class="Keyword">var</span> <span class="Identifier">db</span><span class="Punctuation">:</span> <span class="Identifier">SQLiteral</span>
+<span class="Comment"># Create a custom configuration and open the database with it.</span>
+<span class="Keyword">var</span> <span class="Identifier">cfg</span> <span class="Operator">=</span> <span class="Identifier">DbConfig</span><span class="Punctuation">(</span><span class="Identifier">wal</span><span class="Punctuation">:</span> <span class="Identifier">true</span><span class="Punctuation">,</span> <span class="Identifier">exclusive</span><span class="Punctuation">:</span> <span class="Identifier">true</span><span class="Punctuation">,</span> <span class="Identifier">foreignKeys</span><span class="Punctuation">:</span> <span class="Identifier">true</span><span class="Punctuation">)</span>
+<span class="Identifier">db</span><span class="Operator">.</span><span class="Identifier">openDatabase</span><span class="Punctuation">(</span><span class="Identifier">path</span><span class="Punctuation">,</span> <span class="Punctuation">[</span><span class="StringLit">&quot;CREATE TABLE t(a INTEGER PRIMARY KEY)&quot;</span><span class="Punctuation">]</span><span class="Punctuation">,</span> <span class="Identifier">cfg</span><span class="Punctuation">)</span>
+<span class="Identifier">db</span><span class="Operator">.</span><span class="Identifier">exes</span><span class="Punctuation">(</span><span class="StringLit">&quot;INSERT INTO t VALUES (1)&quot;</span><span class="Punctuation">)</span>
+<span class="Comment"># Closing keeps the configuration; the close/open pair is idempotent.</span>
+<span class="Identifier">db</span><span class="Operator">.</span><span class="Identifier">closeDatabase</span><span class="Punctuation">(</span><span class="Punctuation">)</span>
+<span class="Comment"># Reopening without a config reuses the kept configuration.</span>
+<span class="Identifier">db</span><span class="Operator">.</span><span class="Identifier">openDatabase</span><span class="Punctuation">(</span><span class="Identifier">path</span><span class="Punctuation">,</span> <span class="Punctuation">[</span><span class="Punctuation">]</span><span class="Punctuation">)</span>
+<span class="Identifier">doAssert</span> <span class="Identifier">db</span><span class="Operator">.</span><span class="Identifier">config</span><span class="Operator">.</span><span class="Identifier">exclusive</span>
+<span class="Comment"># Applying a new config with exclusive mode off reopens the connection</span>
+<span class="Comment"># non-exclusively while keeping schema and data intact.</span>
+<span class="Identifier">cfg</span><span class="Operator">.</span><span class="Identifier">exclusive</span> <span class="Operator">=</span> <span class="Identifier">false</span>
+<span class="Identifier">db</span><span class="Operator">.</span><span class="Identifier">applyConfig</span><span class="Punctuation">(</span><span class="Identifier">cfg</span><span class="Punctuation">)</span>
+<span class="Identifier">doAssert</span> <span class="Identifier">db</span><span class="Operator">.</span><span class="Identifier">getTheString</span><span class="Punctuation">(</span><span class="StringLit">&quot;PRAGMA locking_mode&quot;</span><span class="Punctuation">)</span><span class="Operator">.</span><span class="Identifier">toLowerAscii</span> <span class="Operator">==</span> <span class="StringLit">&quot;normal&quot;</span>
+<span class="Identifier">doAssert</span> <span class="Identifier">db</span><span class="Operator">.</span><span class="Identifier">getTheInt</span><span class="Punctuation">(</span><span class="StringLit">&quot;SELECT count(*) FROM t&quot;</span><span class="Punctuation">)</span> <span class="Operator">==</span> <span class="DecNumber">1</span>
+<span class="Identifier">db</span><span class="Operator">.</span><span class="Identifier">closeDatabase</span><span class="Punctuation">(</span><span class="Punctuation">)</span>
+<span class="Identifier">removeFile</span><span class="Punctuation">(</span><span class="Identifier">path</span><span class="Punctuation">)</span>
+<span class="Identifier">removeFile</span><span class="Punctuation">(</span><span class="Identifier">path</span> <span class="Operator">&amp;</span> <span class="StringLit">&quot;-wal&quot;</span><span class="Punctuation">)</span>
+<span class="Identifier">removeFile</span><span class="Punctuation">(</span><span class="Identifier">path</span> <span class="Operator">&amp;</span> <span class="StringLit">&quot;-shm&quot;</span><span class="Punctuation">)</span></pre>
     
   </dd>
 </div>
@@ -485,7 +648,7 @@
     <span class="Identifier">tags</span><span class="Other">:</span> <span class="Other">[</span><span class="Other">]</span><span class="Other">,</span> <span class="Identifier">forbids</span><span class="Other">:</span> <span class="Other">[</span><span class="Other">]</span></span>.}</pre></dt>
   <dd>
     
-    
+    Binds parameters, copying TEXT/BLOB data so the caller need not keep buffers alive.
     
   </dd>
 </div>
@@ -506,11 +669,26 @@
 </div>
 <div id="close-procs-all">
   <div id="close,SQLiteral">
-  <dt><pre><span class="Keyword">proc</span> <a href="#close%2CSQLiteral"><span class="Identifier">close</span></a><span class="Other">(</span><span class="Identifier">db</span><span class="Other">:</span> <span class="Keyword">var</span> <a href="#SQLiteral"><span class="Identifier">SQLiteral</span></a><span class="Other">)</span> {.<span><span class="Other pragmadots">...</span></span><span class="pragmawrap"><span class="Identifier">raises</span><span class="Other">:</span> <span class="Other">[</span><span class="Identifier">SQLError</span><span class="Other">]</span><span class="Other">,</span> <span class="Identifier">tags</span><span class="Other">:</span> <span class="Other">[</span><span class="Identifier">RootEffect</span><span class="Other">]</span><span class="Other">,</span>
-                                <span class="Identifier">forbids</span><span class="Other">:</span> <span class="Other">[</span><span class="Other">]</span></span>.}</pre></dt>
+  <dt><pre><span class="Keyword">proc</span> <a href="#close%2CSQLiteral"><span class="Identifier">close</span></a><span class="Other">(</span><span class="Identifier">db</span><span class="Other">:</span> <span class="Keyword">var</span> <a href="#SQLiteral"><span class="Identifier">SQLiteral</span></a><span class="Other">)</span> {.<span><span class="Other pragmadots">...</span></span><span class="pragmawrap"><span class="Identifier">deprecated</span><span class="Other">,</span> <span class="Identifier">raises</span><span class="Other">:</span> <span class="Other">[</span><span class="Identifier">ValueError</span><span class="Other">]</span><span class="Other">,</span>
+                                <span class="Identifier">tags</span><span class="Other">:</span> <span class="Other">[</span><span class="Identifier">RootEffect</span><span class="Other">]</span><span class="Other">,</span> <span class="Identifier">forbids</span><span class="Other">:</span> <span class="Other">[</span><span class="Other">]</span></span>.}</pre></dt>
+  <dd>
+    <div class="deprecation-message">
+  <b>Deprecated</b> 
+</div>
+
+    
+    
+  </dd>
+</div>
+
+</div>
+<div id="closeDatabase-procs-all">
+  <div id="closeDatabase,SQLiteral">
+  <dt><pre><span class="Keyword">proc</span> <a href="#closeDatabase%2CSQLiteral"><span class="Identifier">closeDatabase</span></a><span class="Other">(</span><span class="Identifier">db</span><span class="Other">:</span> <span class="Keyword">var</span> <a href="#SQLiteral"><span class="Identifier">SQLiteral</span></a><span class="Other">)</span> {.<span><span class="Other pragmadots">...</span></span><span class="pragmawrap"><span class="Identifier">raises</span><span class="Other">:</span> <span class="Other">[</span><span class="Identifier">ValueError</span><span class="Other">]</span><span class="Other">,</span>
+                                        <span class="Identifier">tags</span><span class="Other">:</span> <span class="Other">[</span><span class="Identifier">RootEffect</span><span class="Other">]</span><span class="Other">,</span> <span class="Identifier">forbids</span><span class="Other">:</span> <span class="Other">[</span><span class="Other">]</span></span>.}</pre></dt>
   <dd>
     
-    Closes the database.
+    Closes the database. Close is best-effort, idempotent and non-blocking.
     
   </dd>
 </div>
@@ -519,7 +697,7 @@
 <div id="columnExists-procs-all">
   <div id="columnExists,SQLiteral,string,string">
   <dt><pre><span class="Keyword">proc</span> <a href="#columnExists%2CSQLiteral%2Cstring%2Cstring"><span class="Identifier">columnExists</span></a><span class="Other">(</span><span class="Identifier">db</span><span class="Other">:</span> <a href="#SQLiteral"><span class="Identifier">SQLiteral</span></a><span class="Other">;</span> <span class="Identifier">table</span><span class="Other">:</span> <span class="Identifier">string</span><span class="Other">;</span> <span class="Identifier">column</span><span class="Other">:</span> <span class="Identifier">string</span><span class="Other">)</span><span class="Other">:</span> <span class="Identifier">bool</span> {.
-    <span><span class="Other pragmadots">...</span></span><span class="pragmawrap"><span class="Identifier">raises</span><span class="Other">:</span> <span class="Other">[</span><span class="Identifier">Exception</span><span class="Other">,</span> <span class="Identifier">SQLError</span><span class="Other">]</span><span class="Other">,</span> <span class="Identifier">tags</span><span class="Other">:</span> <span class="Other">[</span><span class="Identifier">RootEffect</span><span class="Other">]</span><span class="Other">,</span> <span class="Identifier">forbids</span><span class="Other">:</span> <span class="Other">[</span><span class="Other">]</span></span>.}</pre></dt>
+    <span><span class="Other pragmadots">...</span></span><span class="pragmawrap"><span class="Identifier">raises</span><span class="Other">:</span> <span class="Other">[</span><span class="Identifier">SQLError</span><span class="Other">,</span> <span class="Identifier">SQLError</span><span class="Other">]</span><span class="Other">,</span> <span class="Identifier">tags</span><span class="Other">:</span> <span class="Other">[</span><span class="Identifier">RootEffect</span><span class="Other">]</span><span class="Other">,</span> <span class="Identifier">forbids</span><span class="Other">:</span> <span class="Other">[</span><span class="Other">]</span></span>.}</pre></dt>
   <dd>
     
     Returns true if given column exists in given table
@@ -528,13 +706,24 @@
 </div>
 
 </div>
+<div id="config-procs-all">
+  <div id="config,SQLiteral">
+  <dt><pre><span class="Keyword">proc</span> <a href="#config%2CSQLiteral"><span class="Identifier">config</span></a><span class="Other">(</span><span class="Identifier">db</span><span class="Other">:</span> <a href="#SQLiteral"><span class="Identifier">SQLiteral</span></a><span class="Other">)</span><span class="Other">:</span> <a href="#DbConfig"><span class="Identifier">DbConfig</span></a> {.<span><span class="Other pragmadots">...</span></span><span class="pragmawrap"><span class="Identifier">raises</span><span class="Other">:</span> <span class="Other">[</span><span class="Other">]</span><span class="Other">,</span> <span class="Identifier">tags</span><span class="Other">:</span> <span class="Other">[</span><span class="Other">]</span><span class="Other">,</span> <span class="Identifier">forbids</span><span class="Other">:</span> <span class="Other">[</span><span class="Other">]</span></span>.}</pre></dt>
+  <dd>
+    
+    Returns a copy of the database connection configuration.
+    
+  </dd>
+</div>
+
+</div>
 <div id="doLog-procs-all">
   <div id="doLog,SQLiteral,string,varargs[DbValue,toDb]">
   <dt><pre><span class="Keyword">proc</span> <a href="#doLog%2CSQLiteral%2Cstring%2Cvarargs%5BDbValue%2CtoDb%5D"><span class="Identifier">doLog</span></a><span class="Other">(</span><span class="Identifier">db</span><span class="Other">:</span> <a href="#SQLiteral"><span class="Identifier">SQLiteral</span></a><span class="Other">;</span> <span class="Identifier">statement</span><span class="Other">:</span> <span class="Identifier">string</span><span class="Other">;</span> <span class="Identifier">params</span><span class="Other">:</span> <span class="Identifier">varargs</span><span class="Other">[</span><a href="#DbValue"><span class="Identifier">DbValue</span></a><span class="Other">,</span> <span class="Identifier">toDb</span><span class="Other">]</span><span class="Other">)</span> {.
-    <span class="Identifier">inline</span><span class="Other">,</span> <span><span class="Other pragmadots">...</span></span><span class="pragmawrap"><span class="Identifier">raises</span><span class="Other">:</span> <span class="Other">[</span><span class="Other">]</span><span class="Other">,</span> <span class="Identifier">tags</span><span class="Other">:</span> <span class="Other">[</span><span class="Identifier">RootEffect</span><span class="Other">]</span><span class="Other">,</span> <span class="Identifier">forbids</span><span class="Other">:</span> <span class="Other">[</span><span class="Other">]</span></span>.}</pre></dt>
+    <span class="Identifier">inline</span><span class="Other">,</span> <span><span class="Other pragmadots">...</span></span><span class="pragmawrap"><span class="Identifier">raises</span><span class="Other">:</span> <span class="Other">[</span><span class="Identifier">KeyError</span><span class="Other">]</span><span class="Other">,</span> <span class="Identifier">tags</span><span class="Other">:</span> <span class="Other">[</span><span class="Identifier">RootEffect</span><span class="Other">]</span><span class="Other">,</span> <span class="Identifier">forbids</span><span class="Other">:</span> <span class="Other">[</span><span class="Other">]</span></span>.}</pre></dt>
   <dd>
     
-    
+    Logs a raw message, or a parameterized SQL statement when params are given.
     
   </dd>
 </div>
@@ -543,7 +732,7 @@
 <div id="exec-procs-all">
   <div id="exec,SQLiteral,PStmt,varargs[DbValue,toDb]">
   <dt><pre><span class="Keyword">proc</span> <a href="#exec%2CSQLiteral%2CPStmt%2Cvarargs%5BDbValue%2CtoDb%5D"><span class="Identifier">exec</span></a><span class="Other">(</span><span class="Identifier">db</span><span class="Other">:</span> <a href="#SQLiteral"><span class="Identifier">SQLiteral</span></a><span class="Other">;</span> <span class="Identifier">pstatement</span><span class="Other">:</span> <span class="Identifier">PStmt</span><span class="Other">;</span> <span class="Identifier">params</span><span class="Other">:</span> <span class="Identifier">varargs</span><span class="Other">[</span><a href="#DbValue"><span class="Identifier">DbValue</span></a><span class="Other">,</span> <span class="Identifier">toDb</span><span class="Other">]</span><span class="Other">)</span> {.
-    <span class="Identifier">inline</span><span class="Other">,</span> <span><span class="Other pragmadots">...</span></span><span class="pragmawrap"><span class="Identifier">raises</span><span class="Other">:</span> <span class="Other">[</span><span class="Identifier">SQLError</span><span class="Other">]</span><span class="Other">,</span> <span class="Identifier">tags</span><span class="Other">:</span> <span class="Other">[</span><span class="Identifier">RootEffect</span><span class="Other">]</span><span class="Other">,</span> <span class="Identifier">forbids</span><span class="Other">:</span> <span class="Other">[</span><span class="Other">]</span></span>.}</pre></dt>
+    <span class="Identifier">inline</span><span class="Other">,</span> <span><span class="Other pragmadots">...</span></span><span class="pragmawrap"><span class="Identifier">raises</span><span class="Other">:</span> <span class="Other">[</span><span class="Identifier">SQLError</span><span class="Other">,</span> <span class="Identifier">KeyError</span><span class="Other">]</span><span class="Other">,</span> <span class="Identifier">tags</span><span class="Other">:</span> <span class="Other">[</span><span class="Identifier">RootEffect</span><span class="Other">]</span><span class="Other">,</span> <span class="Identifier">forbids</span><span class="Other">:</span> <span class="Other">[</span><span class="Other">]</span></span>.}</pre></dt>
   <dd>
     
     Executes given prepared statement
@@ -591,7 +780,7 @@
     <span class="Identifier">tags</span><span class="Other">:</span> <span class="Other">[</span><span class="Other">]</span><span class="Other">,</span> <span class="Identifier">forbids</span><span class="Other">:</span> <span class="Other">[</span><span class="Other">]</span></span>.}</pre></dt>
   <dd>
     
-    <p>Returns value of TEXT -type column at given column index as cstring.<br/>Zero-copy, but result is not available after cursor movement or statement reset.<br/></p>
+    <p>Returns value of TEXT -type column at given column index as cstring.<br/>Zero-copy and truncates at NUL; result is not available after cursor movement or statement reset.<br/></p>
     
   </dd>
 </div>
@@ -635,8 +824,8 @@
 </div>
 <div id="getLastInsertRowid-procs-all">
   <div id="getLastInsertRowid,SQLiteral">
-  <dt><pre><span class="Keyword">proc</span> <a href="#getLastInsertRowid%2CSQLiteral"><span class="Identifier">getLastInsertRowid</span></a><span class="Other">(</span><span class="Identifier">db</span><span class="Other">:</span> <a href="#SQLiteral"><span class="Identifier">SQLiteral</span></a><span class="Other">)</span><span class="Other">:</span> <span class="Identifier">int64</span> {.<span class="Identifier">inline</span><span class="Other">,</span> <span><span class="Other pragmadots">...</span></span><span class="pragmawrap"><span class="Identifier">raises</span><span class="Other">:</span> <span class="Other">[</span><span class="Other">]</span><span class="Other">,</span> <span class="Identifier">tags</span><span class="Other">:</span> <span class="Other">[</span><span class="Other">]</span><span class="Other">,</span>
-    <span class="Identifier">forbids</span><span class="Other">:</span> <span class="Other">[</span><span class="Other">]</span></span>.}</pre></dt>
+  <dt><pre><span class="Keyword">proc</span> <a href="#getLastInsertRowid%2CSQLiteral"><span class="Identifier">getLastInsertRowid</span></a><span class="Other">(</span><span class="Identifier">db</span><span class="Other">:</span> <a href="#SQLiteral"><span class="Identifier">SQLiteral</span></a><span class="Other">)</span><span class="Other">:</span> <span class="Identifier">int64</span> {.<span class="Identifier">inline</span><span class="Other">,</span> <span><span class="Other pragmadots">...</span></span><span class="pragmawrap"><span class="Identifier">raises</span><span class="Other">:</span> <span class="Other">[</span><span class="Identifier">SQLError</span><span class="Other">]</span><span class="Other">,</span>
+    <span class="Identifier">tags</span><span class="Other">:</span> <span class="Other">[</span><span class="Identifier">RootEffect</span><span class="Other">]</span><span class="Other">,</span> <span class="Identifier">forbids</span><span class="Other">:</span> <span class="Other">[</span><span class="Other">]</span></span>.}</pre></dt>
   <dd>
     
     <a class="reference external" href="https://www.sqlite.org/c3ref/last_insert_rowid.html">https://www.sqlite.org/c3ref/last_insert_rowid.html</a>
@@ -678,7 +867,7 @@
     <span class="Identifier">tags</span><span class="Other">:</span> <span class="Other">[</span><span class="Other">]</span><span class="Other">,</span> <span class="Identifier">forbids</span><span class="Other">:</span> <span class="Other">[</span><span class="Other">]</span></span>.}</pre></dt>
   <dd>
     
-    Returns value of TEXT -type column at given column index as string
+    Returns value of TEXT -type column at given column index as string, preserving embedded NUL bytes.
     
   </dd>
 </div>
@@ -690,7 +879,7 @@
     <span><span class="Other pragmadots">...</span></span><span class="pragmawrap"><span class="Identifier">raises</span><span class="Other">:</span> <span class="Other">[</span><span class="Identifier">SQLError</span><span class="Other">,</span> <span class="Identifier">SQLError</span><span class="Other">]</span><span class="Other">,</span> <span class="Identifier">tags</span><span class="Other">:</span> <span class="Other">[</span><span class="Identifier">RootEffect</span><span class="Other">]</span><span class="Other">,</span> <span class="Identifier">forbids</span><span class="Other">:</span> <span class="Other">[</span><span class="Other">]</span></span>.}</pre></dt>
   <dd>
     
-    | Dynamically prepares, executes and finalizes given query and returns value of INTEGER -type column at column index 0 of first result row.<p>If query does not return any rows, returns -2147483647 (low(int32) + 1).<br/>For security and performance reasons, this proc should be used with caution.<br/></p>
+    | Dynamically prepares, executes and finalizes given query and returns value of INTEGER -type column at column index 0 of first result row.<p>If query does not return any rows, returns NullCode.<br/>For security and performance reasons, this proc should be used with caution.<br/></p>
     
   </dd>
 </div>
@@ -699,7 +888,7 @@
     <span class="Identifier">inline</span>.}</pre></dt>
   <dd>
     
-    <p>Executes query and returns value of INTEGER -type column at column index 0 of first result row.<br/>If query does not return any rows, returns -2147483647 (low(int32) + 1).<br/>Automatically resets the statement.<br/></p>
+    <p>Executes query and returns value of INTEGER -type column at column index 0 of first result row.<br/>If query does not return any rows, returns NullCode.<br/>Automatically resets the statement.<br/></p>
     
   </dd>
 </div>
@@ -751,7 +940,7 @@
   <div id="initBackup,SQLiteral,string">
   <dt><pre><span class="Keyword">proc</span> <a href="#initBackup%2CSQLiteral%2Cstring"><span class="Identifier">initBackup</span></a><span class="Other">(</span><span class="Identifier">db</span><span class="Other">:</span> <span class="Keyword">var</span> <a href="#SQLiteral"><span class="Identifier">SQLiteral</span></a><span class="Other">;</span> <span class="Identifier">backupfilename</span><span class="Other">:</span> <span class="Identifier">string</span><span class="Other">)</span><span class="Other">:</span> <span class="Keyword">tuple</span><span class="Other">[</span>
     <span class="Identifier">backupdb</span><span class="Other">:</span> <span class="Identifier">PSqlite3</span><span class="Other">,</span> <span class="Identifier">backuphandle</span><span class="Other">:</span> <span class="Identifier">PSqlite3_Backup</span><span class="Other">]</span> {.
-    <span><span class="Other pragmadots">...</span></span><span class="pragmawrap"><span class="Identifier">raises</span><span class="Other">:</span> <span class="Other">[</span><span class="Identifier">SQLError</span><span class="Other">,</span> <span class="Identifier">SQLError</span><span class="Other">]</span><span class="Other">,</span> <span class="Identifier">tags</span><span class="Other">:</span> <span class="Other">[</span><span class="Identifier">RootEffect</span><span class="Other">]</span><span class="Other">,</span> <span class="Identifier">forbids</span><span class="Other">:</span> <span class="Other">[</span><span class="Other">]</span></span>.}</pre></dt>
+    <span><span class="Other pragmadots">...</span></span><span class="pragmawrap"><span class="Identifier">raises</span><span class="Other">:</span> <span class="Other">[</span><span class="Identifier">SQLError</span><span class="Other">,</span> <span class="Identifier">ValueError</span><span class="Other">,</span> <span class="Identifier">SQLError</span><span class="Other">]</span><span class="Other">,</span> <span class="Identifier">tags</span><span class="Other">:</span> <span class="Other">[</span><span class="Identifier">RootEffect</span><span class="Other">]</span><span class="Other">,</span> <span class="Identifier">forbids</span><span class="Other">:</span> <span class="Other">[</span><span class="Other">]</span></span>.}</pre></dt>
   <dd>
     
     <p>Initializes backup processing, returning variables to use with <tt class="docutils literal"><span class="pre"><span class="Identifier">stepBackup</span></span></tt> proc.</p>
@@ -768,7 +957,7 @@
     <span class="Identifier">inline</span>.}</pre></dt>
   <dd>
     
-    <p>Executes given statement and, if succesful, returns db.getLastinsertRowid().<br/>If not succesful, returns -2147483647 (low(int32) + 1).<br/></p>
+    <p>Executes given statement and, if succesful, returns db.getLastinsertRowid().<br/>If not succesful, returns NullCode.<br/></p>
     
   </dd>
 </div>
@@ -776,10 +965,33 @@
 </div>
 <div id="interrupt-procs-all">
   <div id="interrupt,SQLiteral">
-  <dt><pre><span class="Keyword">proc</span> <a href="#interrupt%2CSQLiteral"><span class="Identifier">interrupt</span></a><span class="Other">(</span><span class="Identifier">db</span><span class="Other">:</span> <span class="Keyword">var</span> <a href="#SQLiteral"><span class="Identifier">SQLiteral</span></a><span class="Other">)</span> {.<span><span class="Other pragmadots">...</span></span><span class="pragmawrap"><span class="Identifier">raises</span><span class="Other">:</span> <span class="Other">[</span><span class="Other">]</span><span class="Other">,</span> <span class="Identifier">tags</span><span class="Other">:</span> <span class="Other">[</span><span class="Other">]</span><span class="Other">,</span> <span class="Identifier">forbids</span><span class="Other">:</span> <span class="Other">[</span><span class="Other">]</span></span>.}</pre></dt>
+  <dt><pre><span class="Keyword">proc</span> <a href="#interrupt%2CSQLiteral"><span class="Identifier">interrupt</span></a><span class="Other">(</span><span class="Identifier">db</span><span class="Other">:</span> <span class="Keyword">var</span> <a href="#SQLiteral"><span class="Identifier">SQLiteral</span></a><span class="Other">)</span> {.<span><span class="Other pragmadots">...</span></span><span class="pragmawrap"><span class="Identifier">raises</span><span class="Other">:</span> <span class="Other">[</span><span class="Identifier">SQLError</span><span class="Other">]</span><span class="Other">,</span> <span class="Identifier">tags</span><span class="Other">:</span> <span class="Other">[</span><span class="Identifier">RootEffect</span><span class="Other">]</span><span class="Other">,</span>
+                                    <span class="Identifier">forbids</span><span class="Other">:</span> <span class="Other">[</span><span class="Other">]</span></span>.}</pre></dt>
   <dd>
     
     Interrupts long running operations by calling <a class="reference external" href="https://www.sqlite.org/c3ref/interrupt.html">https://www.sqlite.org/c3ref/interrupt.html</a>
+    
+  </dd>
+</div>
+
+</div>
+<div id="isBusy-procs-all">
+  <div id="isBusy,SQLError">
+  <dt><pre><span class="Keyword">proc</span> <a href="#isBusy%2CSQLError"><span class="Identifier">isBusy</span></a><span class="Other">(</span><span class="Identifier">e</span><span class="Other">:</span> <a href="#SQLError"><span class="Identifier">SQLError</span></a><span class="Other">)</span><span class="Other">:</span> <span class="Identifier">bool</span> {.<span class="Identifier">inline</span><span class="Other">,</span> <span><span class="Other pragmadots">...</span></span><span class="pragmawrap"><span class="Identifier">raises</span><span class="Other">:</span> <span class="Other">[</span><span class="Other">]</span><span class="Other">,</span> <span class="Identifier">tags</span><span class="Other">:</span> <span class="Other">[</span><span class="Other">]</span><span class="Other">,</span> <span class="Identifier">forbids</span><span class="Other">:</span> <span class="Other">[</span><span class="Other">]</span></span>.}</pre></dt>
+  <dd>
+    
+    
+    
+  </dd>
+</div>
+
+</div>
+<div id="isConstraint-procs-all">
+  <div id="isConstraint,SQLError">
+  <dt><pre><span class="Keyword">proc</span> <a href="#isConstraint%2CSQLError"><span class="Identifier">isConstraint</span></a><span class="Other">(</span><span class="Identifier">e</span><span class="Other">:</span> <a href="#SQLError"><span class="Identifier">SQLError</span></a><span class="Other">)</span><span class="Other">:</span> <span class="Identifier">bool</span> {.<span class="Identifier">inline</span><span class="Other">,</span> <span><span class="Other pragmadots">...</span></span><span class="pragmawrap"><span class="Identifier">raises</span><span class="Other">:</span> <span class="Other">[</span><span class="Other">]</span><span class="Other">,</span> <span class="Identifier">tags</span><span class="Other">:</span> <span class="Other">[</span><span class="Other">]</span><span class="Other">,</span> <span class="Identifier">forbids</span><span class="Other">:</span> <span class="Other">[</span><span class="Other">]</span></span>.}</pre></dt>
+  <dd>
+    
+    
     
   </dd>
 </div>
@@ -797,28 +1009,70 @@
 </div>
 
 </div>
+<div id="isLocked-procs-all">
+  <div id="isLocked,SQLError">
+  <dt><pre><span class="Keyword">proc</span> <a href="#isLocked%2CSQLError"><span class="Identifier">isLocked</span></a><span class="Other">(</span><span class="Identifier">e</span><span class="Other">:</span> <a href="#SQLError"><span class="Identifier">SQLError</span></a><span class="Other">)</span><span class="Other">:</span> <span class="Identifier">bool</span> {.<span class="Identifier">inline</span><span class="Other">,</span> <span><span class="Other pragmadots">...</span></span><span class="pragmawrap"><span class="Identifier">raises</span><span class="Other">:</span> <span class="Other">[</span><span class="Other">]</span><span class="Other">,</span> <span class="Identifier">tags</span><span class="Other">:</span> <span class="Other">[</span><span class="Other">]</span><span class="Other">,</span> <span class="Identifier">forbids</span><span class="Other">:</span> <span class="Other">[</span><span class="Other">]</span></span>.}</pre></dt>
+  <dd>
+    
+    
+    
+  </dd>
+</div>
+
+</div>
+<div id="loadDbConfig-procs-all">
+  <div id="loadDbConfig,string">
+  <dt><pre><span class="Keyword">proc</span> <a href="#loadDbConfig%2Cstring"><span class="Identifier">loadDbConfig</span></a><span class="Other">(</span><span class="Identifier">path</span><span class="Other">:</span> <span class="Identifier">string</span><span class="Other">)</span><span class="Other">:</span> <a href="#DbConfig"><span class="Identifier">DbConfig</span></a> {.<span><span class="Other pragmadots">...</span></span><span class="pragmawrap"><span class="Identifier">raises</span><span class="Other">:</span> <span class="Other">[</span><span class="Identifier">ValueError</span><span class="Other">,</span> <span class="Identifier">KeyError</span><span class="Other">]</span><span class="Other">,</span>
+    <span class="Identifier">tags</span><span class="Other">:</span> <span class="Other">[</span><span class="Identifier">ReadIOEffect</span><span class="Other">,</span> <span class="Identifier">WriteIOEffect</span><span class="Other">,</span> <span class="Identifier">RootEffect</span><span class="Other">]</span><span class="Other">,</span> <span class="Identifier">forbids</span><span class="Other">:</span> <span class="Other">[</span><span class="Other">]</span></span>.}</pre></dt>
+  <dd>
+    
+    
+    
+  </dd>
+</div>
+<div id="loadDbConfig,openArray[string]">
+  <dt><pre><span class="Keyword">proc</span> <a href="#loadDbConfig%2CopenArray%5Bstring%5D"><span class="Identifier">loadDbConfig</span></a><span class="Other">(</span><span class="Identifier">paths</span><span class="Other">:</span> <span class="Identifier">openArray</span><span class="Other">[</span><span class="Identifier">string</span><span class="Other">]</span><span class="Other">)</span><span class="Other">:</span> <a href="#DbConfig"><span class="Identifier">DbConfig</span></a> {.
+    <span><span class="Other pragmadots">...</span></span><span class="pragmawrap"><span class="Identifier">raises</span><span class="Other">:</span> <span class="Other">[</span><span class="Identifier">ValueError</span><span class="Other">,</span> <span class="Identifier">KeyError</span><span class="Other">]</span><span class="Other">,</span>
+    <span class="Identifier">tags</span><span class="Other">:</span> <span class="Other">[</span><span class="Identifier">ReadIOEffect</span><span class="Other">,</span> <span class="Identifier">WriteIOEffect</span><span class="Other">,</span> <span class="Identifier">RootEffect</span><span class="Other">]</span><span class="Other">,</span> <span class="Identifier">forbids</span><span class="Other">:</span> <span class="Other">[</span><span class="Other">]</span></span>.}</pre></dt>
+  <dd>
+    
+    Reads config files in order; later files win.
+    
+  </dd>
+</div>
+
+</div>
 <div id="openDatabase-procs-all">
-  <div id="openDatabase,SQLiteral,string,string,int">
+  <div id="openDatabase,SQLiteral,string,string,DbConfig,openArray[string]">
+  <dt><pre><span class="Keyword">proc</span> <a href="#openDatabase%2CSQLiteral%2Cstring%2Cstring%2CDbConfig%2CopenArray%5Bstring%5D"><span class="Identifier">openDatabase</span></a><span class="Other">(</span><span class="Identifier">db</span><span class="Other">:</span> <span class="Keyword">var</span> <a href="#SQLiteral"><span class="Identifier">SQLiteral</span></a><span class="Other">;</span> <span class="Identifier">dbname</span><span class="Other">:</span> <span class="Identifier">string</span><span class="Other">;</span> <span class="Identifier">schema</span><span class="Other">:</span> <span class="Identifier">string</span><span class="Other">;</span>
+                  <span class="Identifier">cfg</span><span class="Other">:</span> <a href="#DbConfig"><span class="Identifier">DbConfig</span></a> <span class="Other">=</span> <span class="Identifier">defaultDbConfig</span><span class="Other">;</span> <span class="Identifier">ignorableschemaerrors</span><span class="Other">:</span> <span class="Identifier">openArray</span><span class="Other">[</span>
+    <span class="Identifier">string</span><span class="Other">]</span> <span class="Other">=</span> <span class="Operator">@</span><span class="Other">[</span><span class="StringLit">&quot;duplicate column name&quot;</span><span class="Other">,</span> <span class="StringLit">&quot;no such column&quot;</span><span class="Other">]</span><span class="Other">)</span> {.<span class="Identifier">inline</span><span class="Other">,</span>
+    <span><span class="Other pragmadots">...</span></span><span class="pragmawrap"><span class="Identifier">raises</span><span class="Other">:</span> <span class="Other">[</span><span class="Identifier">ValueError</span><span class="Other">,</span> <span class="Identifier">Exception</span><span class="Other">]</span><span class="Other">,</span> <span class="Identifier">tags</span><span class="Other">:</span> <span class="Other">[</span><span class="Identifier">RootEffect</span><span class="Other">]</span><span class="Other">,</span> <span class="Identifier">forbids</span><span class="Other">:</span> <span class="Other">[</span><span class="Other">]</span></span>.}</pre></dt>
+  <dd>
+    
+    Opens a database with a single schema and the given <tt class="docutils literal"><span class="pre"><span class="Identifier">DbConfig</span></span></tt>.
+    
+  </dd>
+</div>
+<div id="openDatabase,SQLiteral,string,string,int">
   <dt><pre><span class="Keyword">proc</span> <a href="#openDatabase%2CSQLiteral%2Cstring%2Cstring%2Cint"><span class="Identifier">openDatabase</span></a><span class="Other">(</span><span class="Identifier">db</span><span class="Other">:</span> <span class="Keyword">var</span> <a href="#SQLiteral"><span class="Identifier">SQLiteral</span></a><span class="Other">;</span> <span class="Identifier">dbname</span><span class="Other">:</span> <span class="Identifier">string</span><span class="Other">;</span> <span class="Identifier">schema</span><span class="Other">:</span> <span class="Identifier">string</span><span class="Other">;</span>
                   <span class="Identifier">maxKbSize</span> <span class="Other">=</span> <span class="DecNumber">0</span><span class="Other">;</span> <span class="Identifier">wal</span> <span class="Other">=</span> <span class="Identifier">true</span><span class="Other">;</span> <span class="Identifier">exclusive</span> <span class="Other">=</span> <span class="Identifier">true</span><span class="Other">)</span> {.<span class="Identifier">inline</span><span class="Other">,</span>
-    <span><span class="Other pragmadots">...</span></span><span class="pragmawrap"><span class="Identifier">raises</span><span class="Other">:</span> <span class="Other">[</span><span class="Identifier">SQLError</span><span class="Other">,</span> <span class="Identifier">Exception</span><span class="Other">]</span><span class="Other">,</span> <span class="Identifier">tags</span><span class="Other">:</span> <span class="Other">[</span><span class="Identifier">RootEffect</span><span class="Other">]</span><span class="Other">,</span> <span class="Identifier">forbids</span><span class="Other">:</span> <span class="Other">[</span><span class="Other">]</span></span>.}</pre></dt>
+    <span><span class="Other pragmadots">...</span></span><span class="pragmawrap"><span class="Identifier">raises</span><span class="Other">:</span> <span class="Other">[</span><span class="Identifier">ValueError</span><span class="Other">,</span> <span class="Identifier">Exception</span><span class="Other">]</span><span class="Other">,</span> <span class="Identifier">tags</span><span class="Other">:</span> <span class="Other">[</span><span class="Identifier">RootEffect</span><span class="Other">]</span><span class="Other">,</span> <span class="Identifier">forbids</span><span class="Other">:</span> <span class="Other">[</span><span class="Other">]</span></span>.}</pre></dt>
   <dd>
     
     Open database with a single schema.
     
   </dd>
 </div>
-<div id="openDatabase,SQLiteral,string,openArray[string],int,openArray[string]">
-  <dt><pre><span class="Keyword">proc</span> <a href="#openDatabase%2CSQLiteral%2Cstring%2CopenArray%5Bstring%5D%2Cint%2CopenArray%5Bstring%5D"><span class="Identifier">openDatabase</span></a><span class="Other">(</span><span class="Identifier">db</span><span class="Other">:</span> <span class="Keyword">var</span> <a href="#SQLiteral"><span class="Identifier">SQLiteral</span></a><span class="Other">;</span> <span class="Identifier">dbname</span><span class="Other">:</span> <span class="Identifier">string</span><span class="Other">;</span> <span class="Identifier">schemas</span><span class="Other">:</span> <span class="Identifier">openArray</span><span class="Other">[</span><span class="Identifier">string</span><span class="Other">]</span><span class="Other">;</span>
-                  <span class="Identifier">maxKbSize</span> <span class="Other">=</span> <span class="DecNumber">0</span><span class="Other">;</span> <span class="Identifier">wal</span> <span class="Other">=</span> <span class="Identifier">true</span><span class="Other">;</span> <span class="Identifier">exclusive</span> <span class="Other">=</span> <span class="Identifier">true</span><span class="Other">;</span>
-    <span class="Identifier">ignorableschemaerrors</span><span class="Other">:</span> <span class="Identifier">openArray</span><span class="Other">[</span><span class="Identifier">string</span><span class="Other">]</span> <span class="Other">=</span> <span class="Operator">@</span><span class="Other">[</span><span class="StringLit">&quot;duplicate column name&quot;</span><span class="Other">,</span>
-    <span class="StringLit">&quot;no such column&quot;</span><span class="Other">]</span><span class="Other">)</span> {.<span><span class="Other pragmadots">...</span></span><span class="pragmawrap"><span class="Identifier">raises</span><span class="Other">:</span> <span class="Other">[</span><span class="Identifier">SQLError</span><span class="Other">,</span> <span class="Identifier">Exception</span><span class="Other">]</span><span class="Other">,</span> <span class="Identifier">tags</span><span class="Other">:</span> <span class="Other">[</span><span class="Identifier">RootEffect</span><span class="Other">]</span><span class="Other">,</span>
-                         <span class="Identifier">forbids</span><span class="Other">:</span> <span class="Other">[</span><span class="Other">]</span></span>.}</pre></dt>
+<div id="openDatabase,SQLiteral,string,openArray[string],DbConfig,openArray[string]">
+  <dt><pre><span class="Keyword">proc</span> <a href="#openDatabase%2CSQLiteral%2Cstring%2CopenArray%5Bstring%5D%2CDbConfig%2CopenArray%5Bstring%5D"><span class="Identifier">openDatabase</span></a><span class="Other">(</span><span class="Identifier">db</span><span class="Other">:</span> <span class="Keyword">var</span> <a href="#SQLiteral"><span class="Identifier">SQLiteral</span></a><span class="Other">;</span> <span class="Identifier">dbname</span><span class="Other">:</span> <span class="Identifier">string</span><span class="Other">;</span> <span class="Identifier">schemas</span><span class="Other">:</span> <span class="Identifier">openArray</span><span class="Other">[</span><span class="Identifier">string</span><span class="Other">]</span><span class="Other">;</span>
+                  <span class="Identifier">cfg</span><span class="Other">:</span> <a href="#DbConfig"><span class="Identifier">DbConfig</span></a> <span class="Other">=</span> <span class="Identifier">defaultDbConfig</span><span class="Other">;</span> <span class="Identifier">ignorableschemaerrors</span><span class="Other">:</span> <span class="Identifier">openArray</span><span class="Other">[</span>
+    <span class="Identifier">string</span><span class="Other">]</span> <span class="Other">=</span> <span class="Operator">@</span><span class="Other">[</span><span class="StringLit">&quot;duplicate column name&quot;</span><span class="Other">,</span> <span class="StringLit">&quot;no such column&quot;</span><span class="Other">]</span><span class="Other">)</span> {.
+    <span><span class="Other pragmadots">...</span></span><span class="pragmawrap"><span class="Identifier">raises</span><span class="Other">:</span> <span class="Other">[</span><span class="Identifier">ValueError</span><span class="Other">,</span> <span class="Identifier">Exception</span><span class="Other">]</span><span class="Other">,</span> <span class="Identifier">tags</span><span class="Other">:</span> <span class="Other">[</span><span class="Identifier">RootEffect</span><span class="Other">]</span><span class="Other">,</span> <span class="Identifier">forbids</span><span class="Other">:</span> <span class="Other">[</span><span class="Other">]</span></span>.}</pre></dt>
   <dd>
     
-    <p>Opens a connection, boots up the database, executes given schemas and prepares given statements.</p>
+    <p>Opens a database using the given <tt class="docutils literal"><span class="pre"><span class="Identifier">DbConfig</span></span></tt>.</p>
 <p>If dbname is not a path, current working directory will be used.</p>
-<p>If wal = true (default), database is opened in WAL mode with NORMAL synchronous setting.<br/>If wal = false, database is opened in PERSIST mode with FULL synchronous setting.<br/><a class="reference external" href="https://www.sqlite.org/wal.html">https://www.sqlite.org/wal.html</a><br/><a class="reference external" href="https://www.sqlite.org/pragma.html#pragma_synchronous">https://www.sqlite.org/pragma.html#pragma_synchronous</a><br/>If exclusive = true (default), connection locking mode is set to EXCLUSIVE (for slightly better performance)<br/>If exclusive = false, connection locking mode is set to NORMAL (allowing other processes to establish concurrent connections to the database)<br/></p><p>If maxKbSize == 0, database size is limited only by OS or hardware with possibly severe consequences.</p>
 <p><tt class="docutils literal"><span class="pre"><span class="Identifier">ignorableschemaerrors</span></span></tt> is a list of error message snippets for sql errors that are to be ignored. If a clause may error, it must be given in a separate schema as its unique clause. If * is given as ignorable error, it means that all errors will be ignored.</p>
 <p>Note that by default, &quot;duplicate column name&quot; (ADD COLUMN) and &quot;no such column&quot; (DROP COLUMN) -errors will be ignored. Example below.</p>
 <pre class="listing"><span class="Comment"># nim r -d:Maxdatabases=4 example.nim</span>
@@ -851,12 +1105,24 @@
     
   </dd>
 </div>
+<div id="openDatabase,SQLiteral,string,openArray[string],int,openArray[string]">
+  <dt><pre><span class="Keyword">proc</span> <a href="#openDatabase%2CSQLiteral%2Cstring%2CopenArray%5Bstring%5D%2Cint%2CopenArray%5Bstring%5D"><span class="Identifier">openDatabase</span></a><span class="Other">(</span><span class="Identifier">db</span><span class="Other">:</span> <span class="Keyword">var</span> <a href="#SQLiteral"><span class="Identifier">SQLiteral</span></a><span class="Other">;</span> <span class="Identifier">dbname</span><span class="Other">:</span> <span class="Identifier">string</span><span class="Other">;</span> <span class="Identifier">schemas</span><span class="Other">:</span> <span class="Identifier">openArray</span><span class="Other">[</span><span class="Identifier">string</span><span class="Other">]</span><span class="Other">;</span>
+                  <span class="Identifier">maxKbSize</span> <span class="Other">=</span> <span class="DecNumber">0</span><span class="Other">;</span> <span class="Identifier">wal</span> <span class="Other">=</span> <span class="Identifier">true</span><span class="Other">;</span> <span class="Identifier">exclusive</span> <span class="Other">=</span> <span class="Identifier">true</span><span class="Other">;</span>
+    <span class="Identifier">ignorableschemaerrors</span><span class="Other">:</span> <span class="Identifier">openArray</span><span class="Other">[</span><span class="Identifier">string</span><span class="Other">]</span> <span class="Other">=</span> <span class="Operator">@</span><span class="Other">[</span><span class="StringLit">&quot;duplicate column name&quot;</span><span class="Other">,</span>
+    <span class="StringLit">&quot;no such column&quot;</span><span class="Other">]</span><span class="Other">)</span> {.<span><span class="Other pragmadots">...</span></span><span class="pragmawrap"><span class="Identifier">raises</span><span class="Other">:</span> <span class="Other">[</span><span class="Identifier">ValueError</span><span class="Other">,</span> <span class="Identifier">Exception</span><span class="Other">]</span><span class="Other">,</span> <span class="Identifier">tags</span><span class="Other">:</span> <span class="Other">[</span><span class="Identifier">RootEffect</span><span class="Other">]</span><span class="Other">,</span>
+                         <span class="Identifier">forbids</span><span class="Other">:</span> <span class="Other">[</span><span class="Other">]</span></span>.}</pre></dt>
+  <dd>
+    
+    The old way to open a database, prefer the config-based alternatives
+    
+  </dd>
+</div>
 
 </div>
 <div id="optimize-procs-all">
   <div id="optimize,SQLiteral,int,int">
   <dt><pre><span class="Keyword">proc</span> <a href="#optimize%2CSQLiteral%2Cint%2Cint"><span class="Identifier">optimize</span></a><span class="Other">(</span><span class="Identifier">db</span><span class="Other">:</span> <span class="Keyword">var</span> <a href="#SQLiteral"><span class="Identifier">SQLiteral</span></a><span class="Other">;</span> <span class="Identifier">pagesize</span> <span class="Other">=</span> <span class="DecNumber">-1</span><span class="Other">;</span> <span class="Identifier">walautocheckpoint</span> <span class="Other">=</span> <span class="DecNumber">-1</span><span class="Other">)</span> {.
-    <span><span class="Other pragmadots">...</span></span><span class="pragmawrap"><span class="Identifier">raises</span><span class="Other">:</span> <span class="Other">[</span><span class="Other">]</span><span class="Other">,</span> <span class="Identifier">tags</span><span class="Other">:</span> <span class="Other">[</span><span class="Identifier">RootEffect</span><span class="Other">]</span><span class="Other">,</span> <span class="Identifier">forbids</span><span class="Other">:</span> <span class="Other">[</span><span class="Other">]</span></span>.}</pre></dt>
+    <span><span class="Other pragmadots">...</span></span><span class="pragmawrap"><span class="Identifier">raises</span><span class="Other">:</span> <span class="Other">[</span><span class="Identifier">SQLError</span><span class="Other">,</span> <span class="Identifier">ValueError</span><span class="Other">]</span><span class="Other">,</span> <span class="Identifier">tags</span><span class="Other">:</span> <span class="Other">[</span><span class="Identifier">RootEffect</span><span class="Other">]</span><span class="Other">,</span> <span class="Identifier">forbids</span><span class="Other">:</span> <span class="Other">[</span><span class="Other">]</span></span>.}</pre></dt>
   <dd>
     
     <p>Vacuums and optimizes the database.</p>
@@ -900,13 +1166,13 @@
 </div>
 
 </div>
-<div id="setExclusivemode-procs-all">
-  <div id="setExclusivemode,SQLiteral,bool">
-  <dt><pre><span class="Keyword">proc</span> <a href="#setExclusivemode%2CSQLiteral%2Cbool"><span class="Identifier">setExclusivemode</span></a><span class="Other">(</span><span class="Identifier">db</span><span class="Other">:</span> <span class="Keyword">var</span> <a href="#SQLiteral"><span class="Identifier">SQLiteral</span></a><span class="Other">;</span> <span class="Identifier">exclusive</span><span class="Other">:</span> <span class="Identifier">bool</span><span class="Other">)</span> {.
-    <span><span class="Other pragmadots">...</span></span><span class="pragmawrap"><span class="Identifier">raises</span><span class="Other">:</span> <span class="Other">[</span><span class="Identifier">SQLError</span><span class="Other">,</span> <span class="Identifier">SQLError</span><span class="Other">]</span><span class="Other">,</span> <span class="Identifier">tags</span><span class="Other">:</span> <span class="Other">[</span><span class="Identifier">RootEffect</span><span class="Other">]</span><span class="Other">,</span> <span class="Identifier">forbids</span><span class="Other">:</span> <span class="Other">[</span><span class="Other">]</span></span>.}</pre></dt>
+<div id="saveDbConfig-procs-all">
+  <div id="saveDbConfig,string,DbConfig">
+  <dt><pre><span class="Keyword">proc</span> <a href="#saveDbConfig%2Cstring%2CDbConfig"><span class="Identifier">saveDbConfig</span></a><span class="Other">(</span><span class="Identifier">path</span><span class="Other">:</span> <span class="Identifier">string</span><span class="Other">;</span> <span class="Identifier">cfg</span><span class="Other">:</span> <a href="#DbConfig"><span class="Identifier">DbConfig</span></a><span class="Other">)</span> {.
+    <span><span class="Other pragmadots">...</span></span><span class="pragmawrap"><span class="Identifier">raises</span><span class="Other">:</span> <span class="Other">[</span><span class="Identifier">ValueError</span><span class="Other">,</span> <span class="Identifier">ValueError</span><span class="Other">]</span><span class="Other">,</span> <span class="Identifier">tags</span><span class="Other">:</span> <span class="Other">[</span><span class="Identifier">WriteIOEffect</span><span class="Other">]</span><span class="Other">,</span> <span class="Identifier">forbids</span><span class="Other">:</span> <span class="Other">[</span><span class="Other">]</span></span>.}</pre></dt>
   <dd>
     
-    Changes the connection locking mode of the database: If exclusive = true, locking mode is set to EXCLUSIVE (file locks will not be released, preventing access from other processes and gaining slightly better performance) If exclusive = false, locking mode is set to NORMAL (allowing other processes to make concurrent connections to the database) When entering NORMAL mode, the database is closed and re-opened in order to release existing file locks.
+    Writes a config to file
     
   </dd>
 </div>
@@ -915,16 +1181,18 @@
 <div id="setLogger-procs-all">
   <div id="setLogger,SQLiteral,proc(SQLiteral,string,int),int">
   <dt><pre><span class="Keyword">proc</span> <a href="#setLogger%2CSQLiteral%2Cproc%28SQLiteral%2Cstring%2Cint%29%2Cint"><span class="Identifier">setLogger</span></a><span class="Other">(</span><span class="Identifier">db</span><span class="Other">:</span> <span class="Keyword">var</span> <a href="#SQLiteral"><span class="Identifier">SQLiteral</span></a><span class="Other">;</span> <span class="Identifier">logger</span><span class="Other">:</span> <span class="Keyword">proc</span> <span class="Other">(</span><span class="Identifier">sqliteral</span><span class="Other">:</span> <a href="#SQLiteral"><span class="Identifier">SQLiteral</span></a><span class="Other">;</span>
-    <span class="Identifier">statement</span><span class="Other">:</span> <span class="Identifier">string</span><span class="Other">;</span> <span class="Identifier">code</span><span class="Other">:</span> <span class="Identifier">int</span><span class="Other">)</span> {.<span><span class="Other pragmadots">...</span></span><span class="pragmawrap"><span class="Identifier">gcsafe</span><span class="Other">,</span> <span class="Identifier">raises</span><span class="Other">:</span> <span class="Other">[</span><span class="Other">]</span></span>.}<span class="Other">;</span> <span class="Identifier">paramtruncat</span> <span class="Other">=</span> <span class="DecNumber">50</span><span class="Other">)</span> {.
-    <span><span class="Other pragmadots">...</span></span><span class="pragmawrap"><span class="Identifier">raises</span><span class="Other">:</span> <span class="Other">[</span><span class="Other">]</span><span class="Other">,</span> <span class="Identifier">tags</span><span class="Other">:</span> <span class="Other">[</span><span class="Other">]</span><span class="Other">,</span> <span class="Identifier">forbids</span><span class="Other">:</span> <span class="Other">[</span><span class="Other">]</span></span>.}</pre></dt>
+    <span class="Identifier">statement</span><span class="Other">:</span> <span class="Identifier">string</span><span class="Other">;</span> <span class="Identifier">code</span><span class="Other">:</span> <span class="Identifier">int</span><span class="Other">)</span> {.<span><span class="Other pragmadots">...</span></span><span class="pragmawrap"><span class="Identifier">gcsafe</span><span class="Other">,</span> <span class="Identifier">raises</span><span class="Other">:</span> <span class="Other">[</span><span class="Other">]</span></span>.}<span class="Other">;</span> <span class="Identifier">paramtruncat</span> <span class="Other">=</span> <span class="DecNumber">50</span><span class="Other">;</span>
+               <span class="Identifier">logStatements</span> <span class="Other">=</span> <span class="Identifier">true</span><span class="Other">)</span> {.<span><span class="Other pragmadots">...</span></span><span class="pragmawrap"><span class="Identifier">raises</span><span class="Other">:</span> <span class="Other">[</span><span class="Other">]</span><span class="Other">,</span> <span class="Identifier">tags</span><span class="Other">:</span> <span class="Other">[</span><span class="Other">]</span><span class="Other">,</span> <span class="Identifier">forbids</span><span class="Other">:</span> <span class="Other">[</span><span class="Other">]</span></span>.}</pre></dt>
   <dd>
     
     <p>Set callback procedure to gather all executed statements with their parameters.</p>
-<p>If code == 10000, log concerns internal sqliteral error.</p>
+<p>If code == SqliteralErrorCode, log concerns internal sqliteral error.</p>
+<p>If code == SQLLoggingWarningCode, log concerns parameter/placeholder mismatch.</p>
 <p>If code &gt; 0, log concerns sqlite error with error code in question.</p>
 <p>If code == 0, log concerns normal operation.</p>
 <p>If code == -1, log is mainly for debugging purposes.</p>
-<p>Paramtruncat parameter limits the maximum log length of parameters so that long inputs won't clutter logs. Value &lt; 1 disables truncation.</p>
+<p>Paramtruncat limits the maximum log length of parameters in bytes so that long inputs won't clutter logs. Value &lt; 1 disables truncation.</p>
+<p>If logStatements is false, normal SQL statement logs and prepared-statement debug logs are skipped; errors and status messages are still logged.</p>
 <p>You can use the same logger for multiple sqliterals, the caller is also given as parameter.</p>
 
     
@@ -939,21 +1207,6 @@
   <dd>
     
     Set callback procedure that is triggered inside transaction proc, when commit to database has been executed.
-    
-  </dd>
-</div>
-
-</div>
-<div id="setReadonly-procs-all">
-  <div id="setReadonly,SQLiteral,bool">
-  <dt><pre><span class="Keyword">proc</span> <a href="#setReadonly%2CSQLiteral%2Cbool"><span class="Identifier">setReadonly</span></a><span class="Other">(</span><span class="Identifier">db</span><span class="Other">:</span> <span class="Keyword">var</span> <a href="#SQLiteral"><span class="Identifier">SQLiteral</span></a><span class="Other">;</span> <span class="Identifier">readonly</span><span class="Other">:</span> <span class="Identifier">bool</span><span class="Other">)</span> {.<span><span class="Other pragmadots">...</span></span><span class="pragmawrap"><span class="Identifier">deprecated</span><span class="Other">,</span> <span class="Identifier">raises</span><span class="Other">:</span> <span class="Other">[</span><span class="Other">]</span><span class="Other">,</span>
-    <span class="Identifier">tags</span><span class="Other">:</span> <span class="Other">[</span><span class="Identifier">RootEffect</span><span class="Other">]</span><span class="Other">,</span> <span class="Identifier">forbids</span><span class="Other">:</span> <span class="Other">[</span><span class="Other">]</span></span>.}</pre></dt>
-  <dd>
-    <div class="deprecation-message">
-  <b>Deprecated</b> 
-</div>
-
-    
     
   </dd>
 </div>
@@ -987,7 +1240,7 @@
     <span class="Identifier">tags</span><span class="Other">:</span> <span class="Other">[</span><span class="Other">]</span><span class="Other">,</span> <span class="Identifier">forbids</span><span class="Other">:</span> <span class="Other">[</span><span class="Other">]</span></span>.}</pre></dt>
   <dd>
     
-    
+    <p>Zero-copy slice; range is unchecked.<br/></p>
     
   </dd>
 </div>
@@ -996,7 +1249,7 @@
     <span class="Identifier">forbids</span><span class="Other">:</span> <span class="Other">[</span><span class="Other">]</span></span>.}</pre></dt>
   <dd>
     
-    
+    <p>Zero-copy view; nil is treated as empty and explicit len is unchecked.<br/></p>
     
   </dd>
 </div>
@@ -1005,7 +1258,7 @@
     <span class="Identifier">tags</span><span class="Other">:</span> <span class="Other">[</span><span class="Other">]</span><span class="Other">,</span> <span class="Identifier">forbids</span><span class="Other">:</span> <span class="Other">[</span><span class="Other">]</span></span>.}</pre></dt>
   <dd>
     
-    
+    <p>Zero-copy view; explicit len is unchecked.<br/></p>
     
   </dd>
 </div>
@@ -1022,7 +1275,7 @@
     <span class="Identifier">tags</span><span class="Other">:</span> <span class="Other">[</span><span class="Other">]</span><span class="Other">,</span> <span class="Identifier">forbids</span><span class="Other">:</span> <span class="Other">[</span><span class="Other">]</span></span>.}</pre></dt>
   <dd>
     
-    
+    <p>Zero-copy slice; range is unchecked.<br/></p>
     
   </dd>
 </div>
@@ -1031,7 +1284,7 @@
     <span class="Identifier">forbids</span><span class="Other">:</span> <span class="Other">[</span><span class="Other">]</span></span>.}</pre></dt>
   <dd>
     
-    
+    <p>Zero-copy view; explicit len is unchecked.<br/></p>
     
   </dd>
 </div>
@@ -1064,11 +1317,11 @@
 <div id="update-procs-all">
   <div id="update,SQLiteral,string,string,DbValue,DbValue">
   <dt><pre><span class="Keyword">proc</span> <a href="#update%2CSQLiteral%2Cstring%2Cstring%2CDbValue%2CDbValue"><span class="Identifier">update</span></a><span class="Other">(</span><span class="Identifier">db</span><span class="Other">:</span> <a href="#SQLiteral"><span class="Identifier">SQLiteral</span></a><span class="Other">;</span> <span class="Identifier">sql</span><span class="Other">:</span> <span class="Identifier">string</span><span class="Other">;</span> <span class="Identifier">column</span><span class="Other">:</span> <span class="Identifier">string</span><span class="Other">;</span> <span class="Identifier">newvalue</span><span class="Other">:</span> <a href="#DbValue"><span class="Identifier">DbValue</span></a><span class="Other">;</span>
-            <span class="Identifier">where</span><span class="Other">:</span> <a href="#DbValue"><span class="Identifier">DbValue</span></a><span class="Other">)</span> {.<span><span class="Other pragmadots">...</span></span><span class="pragmawrap"><span class="Identifier">raises</span><span class="Other">:</span> <span class="Other">[</span><span class="Identifier">Exception</span><span class="Other">,</span> <span class="Identifier">SQLError</span><span class="Other">,</span> <span class="Identifier">SQLError</span><span class="Other">]</span><span class="Other">,</span>
+            <span class="Identifier">where</span><span class="Other">:</span> <a href="#DbValue"><span class="Identifier">DbValue</span></a><span class="Other">)</span> {.<span><span class="Other pragmadots">...</span></span><span class="pragmawrap"><span class="Identifier">raises</span><span class="Other">:</span> <span class="Other">[</span><span class="Identifier">SQLError</span><span class="Other">,</span> <span class="Identifier">ValueError</span><span class="Other">,</span> <span class="Identifier">SQLError</span><span class="Other">,</span> <span class="Identifier">KeyError</span><span class="Other">]</span><span class="Other">,</span>
                               <span class="Identifier">tags</span><span class="Other">:</span> <span class="Other">[</span><span class="Identifier">RootEffect</span><span class="Other">]</span><span class="Other">,</span> <span class="Identifier">forbids</span><span class="Other">:</span> <span class="Other">[</span><span class="Other">]</span></span>.}</pre></dt>
   <dd>
     
-    <p>Dynamically constructs, prepares, executes and finalizes given update query.<br/>Update must target one column and WHERE -clause must contain one value.<br/>For security and performance reasons, this proc should be used with caution.<br/></p>
+    <p>Dynamically constructs, prepares, executes and finalizes given update query.<br/>Update must target one column and WHERE -clause must contain one value.<br/>The column name is validated/quoted; <tt class="docutils literal"><span class="pre"><span class="Identifier">sql</span></span></tt> still must be trusted.<br/>For security and performance reasons, this proc should be used with caution.<br/></p>
     
   </dd>
 </div>
@@ -1083,7 +1336,7 @@
     <div id="rows-iterators-all">
   <div id="rows.i,SQLiteral,PStmt,varargs[DbValue,toDb]">
   <dt><pre><span class="Keyword">iterator</span> <a href="#rows.i%2CSQLiteral%2CPStmt%2Cvarargs%5BDbValue%2CtoDb%5D"><span class="Identifier">rows</span></a><span class="Other">(</span><span class="Identifier">db</span><span class="Other">:</span> <a href="#SQLiteral"><span class="Identifier">SQLiteral</span></a><span class="Other">;</span> <span class="Identifier">pstatement</span><span class="Other">:</span> <span class="Identifier">PStmt</span><span class="Other">;</span> <span class="Identifier">params</span><span class="Other">:</span> <span class="Identifier">varargs</span><span class="Other">[</span><a href="#DbValue"><span class="Identifier">DbValue</span></a><span class="Other">,</span> <span class="Identifier">toDb</span><span class="Other">]</span><span class="Other">)</span><span class="Other">:</span> <span class="Identifier">PStmt</span> {.
-    <span><span class="Other pragmadots">...</span></span><span class="pragmawrap"><span class="Identifier">raises</span><span class="Other">:</span> <span class="Other">[</span><span class="Identifier">SQLError</span><span class="Other">]</span><span class="Other">,</span> <span class="Identifier">tags</span><span class="Other">:</span> <span class="Other">[</span><span class="Identifier">RootEffect</span><span class="Other">]</span><span class="Other">,</span> <span class="Identifier">forbids</span><span class="Other">:</span> <span class="Other">[</span><span class="Other">]</span></span>.}</pre></dt>
+    <span><span class="Other pragmadots">...</span></span><span class="pragmawrap"><span class="Identifier">raises</span><span class="Other">:</span> <span class="Other">[</span><span class="Identifier">SQLError</span><span class="Other">,</span> <span class="Identifier">KeyError</span><span class="Other">]</span><span class="Other">,</span> <span class="Identifier">tags</span><span class="Other">:</span> <span class="Other">[</span><span class="Identifier">RootEffect</span><span class="Other">]</span><span class="Other">,</span> <span class="Identifier">forbids</span><span class="Other">:</span> <span class="Other">[</span><span class="Other">]</span></span>.}</pre></dt>
   <dd>
     
     Iterates over the query results
@@ -1107,8 +1360,8 @@
   <h1><a class="toc-backref" href="#18">Templates</a></h1>
   <dl class="item">
     <div id="checkRc-templates-all">
-  <div id="checkRc.t,SQLiteral,int">
-  <dt><pre><span class="Keyword">template</span> <a href="#checkRc.t%2CSQLiteral%2Cint"><span class="Identifier">checkRc</span></a><span class="Other">(</span><span class="Identifier">db</span><span class="Other">:</span> <a href="#SQLiteral"><span class="Identifier">SQLiteral</span></a><span class="Other">;</span> <span class="Identifier">resultcode</span><span class="Other">:</span> <span class="Identifier">int</span><span class="Other">)</span></pre></dt>
+  <div id="checkRc.t,SQLiteral,int,string">
+  <dt><pre><span class="Keyword">template</span> <a href="#checkRc.t%2CSQLiteral%2Cint%2Cstring"><span class="Identifier">checkRc</span></a><span class="Other">(</span><span class="Identifier">db</span><span class="Other">:</span> <a href="#SQLiteral"><span class="Identifier">SQLiteral</span></a><span class="Other">;</span> <span class="Identifier">resultcode</span><span class="Other">:</span> <span class="Identifier">int</span><span class="Other">;</span> <span class="Identifier">sqlContext</span><span class="Other">:</span> <span class="Identifier">string</span> <span class="Other">=</span> <span class="StringLit">&quot;&quot;</span><span class="Other">)</span></pre></dt>
   <dd>
     
     <p>Raises SQLError if resultcode notin SQLITE_OK, SQLITE_ROW, SQLITE_DONE<br/><a class="reference external" href="https://www.sqlite.org/rescode.html">https://www.sqlite.org/rescode.html</a><br/></p>
@@ -1197,7 +1450,7 @@
       <div class="twelve-columns footer">
         <span class="nim-sprite"></span>
         <br>
-        <small style="color: var(--hint);">Made with Nim. Generated: 2026-07-31 11:10:55 UTC</small>
+        <small style="color: var(--hint);">Made with Nim. Generated: 2026-12-28 15:57:40 UTC</small>
       </div>
     </div>
   </div>

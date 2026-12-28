@@ -1,11 +1,11 @@
 # Package
 
-version       = "6.0.0"
+version       = "7.0.0"
 author        = "Olli"
 description   = "A high level SQLite API for Nim"
 license       = "MIT"
 
 # Dependencies
 
-requires "nim >= 2.0"
+requires "nim >= 2.2"
 requires "db_connector"
